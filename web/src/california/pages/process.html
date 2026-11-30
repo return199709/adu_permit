@@ -1,0 +1,96 @@
+title: How a permit drawing set is made
+description: From your city's code pages to a first drawing set in five steps, each with a record you can check: rules with sources, a human review, an intake list, a code check and the sheets.
+---
+<div class="guide-hero">
+  <div class="measure">
+    <p class="kicker">Process</p>
+    <h1>How a permit set is made</h1>
+    <p class="lede">From the pages your city publishes to a first drawing set, in five steps. Each one leaves a record, so you and your plan checker can see where every number and every line came from.</p>
+  </div>
+</div>
+
+<article class="article">
+  <div class="measure">
+    <section>
+      <h2>Five steps, each with a record</h2>
+      <div class="stepper">
+      <div class="tabs" role="tablist" aria-label="Steps">
+        <button class="tab" role="tab" aria-selected="false"><span class="n">1</span><span>Read the city's code</span></button>
+        <button class="tab" role="tab" aria-selected="false"><span class="n">2</span><span>A person reviews every rule</span></button>
+        <button class="tab" role="tab" aria-selected="false"><span class="n">3</span><span>You measure</span></button>
+        <button class="tab" role="tab" aria-selected="false"><span class="n">4</span><span>The code check</span></button>
+        <button class="tab" role="tab" aria-selected="false"><span class="n">5</span><span>The sheets</span></button>
+      </div>
+      <div class="panes">
+        <div class="pane" role="tabpanel"><h3>Read the city's code</h3><p>We collect the pages that govern an ADU on your lot: the ADU ordinance, your zoning district's development standards, the exceptions chapter, the application checklist. A reader turns them into a rule file. Every rule carries a plain sentence, the parameters our checker uses, a short verbatim quote, and the link to its page. If the quote cannot be found word for word on the page, the rule is flagged, not trusted.</p></div>
+        <div class="pane" role="tabpanel"><h3>A person reviews every rule</h3><p>Someone on our side reads each rule against its source and approves or drops it. The file records who approved it and when. Rules that nobody has approved are ignored by the check and the drawings, and the file keeps a list of open questions: the things the pages did not settle, such as a setback that lives in another chapter.</p></div>
+        <div class="pane" role="tabpanel"><h3>You measure</h3><p>From the approved rules we write an intake list: what to measure (lot width and depth, where the house and garage sit, the distance to each lot line), what to photograph (the sewer cleanout, the electrical panel, trees near the site), and what to bring (the deed, any recorded easements, the last permit). You fill in a short answers form.</p></div>
+        <div class="pane" role="tabpanel"><h3>The code check</h3><p>Your answers are tested against the approved rules: floor area, lot coverage, setbacks on each side, unit size and height. If the code allows an exception, such as a minor exception permit for a few extra feet, the check says so rather than failing you. You get a pass or fail on each line, with the rule and its source beside it.</p></div>
+        <div class="pane" role="tabpanel"><h3>The sheets</h3><p>The engine draws the set: a cover sheet, a site and roof plan, and a floor plan of the new work, at standard scales on a standard sheet. We look them over, then send you PDFs for submittal and DXFs for your designer or engineer to keep working in CAD.</p></div>
+      </div>
+    </div>
+    </section>
+
+    <section>
+      <h2>What a rule looks like</h2>
+      <p>This is one rule from our Claremont file, as the checker sees it. The quote and the link are what a reviewer checks; the parameters are what the check runs on.</p>
+      <table>
+        <caption>Rule <code>max_lot_coverage</code>, Claremont RS districts</caption>
+        <tbody>
+          <tr><td>Rule</td><td>Buildings, carports, covered patios and decks more than 3 ft above grade may cover at most 35% of the lot.</td></tr>
+          <tr><td>Checked as</td><td>Lot coverage ≤ 35%, counting living space, garage, covered patio and accessory buildings.</td></tr>
+          <tr><td>Quote</td><td>“Calculation shall include all areas of the lot covered by any buildings including carports”</td></tr>
+          <tr><td>Source</td><td><a href="https://ecode360.com/43834000">Claremont Municipal Code, RS Single-Family Residential Districts, maximum lot coverage</a></td></tr>
+          <tr><td>Exception</td><td>A Minor Exception Permit can allow up to 20% more lot coverage, decided by staff after owners within 300 ft are notified.</td></tr>
+          <tr><td>Status</td><td>Draft, awaiting review. The check will not use it until a person has approved it.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>What is in the set</h2>
+      <div class="sheet-list">
+        <div class="sheet-card"><span class="no">A-0</span><h3>Cover sheet</h3><p>Scope of work, zoning and lot size, the code check as a table with each rule's result, floor area and lot coverage calculations for the existing house and the new unit, and the city's own plan checklist with each item's sheet.</p></div>
+        <div class="sheet-card"><span class="no">A-2</span><h3>Site and roof plan</h3><p>Property lines and the right-of-way, each setback, recorded easements, the existing buildings, the new unit with its distance to each lot line, the sewer point of connection, drainage away from the new work, the roof plan, and a north arrow.</p></div>
+        <div class="sheet-card"><span class="no">A-1</span><h3>Floor plan</h3><p>The new unit, dimensioned outside wall to outside wall, with doors, windows and room labels, and an areas table.</p></div>
+      </div>
+      <p>Sheets are 42 by 30 inches at 1/4" = 1'-0" for plans and 1" = 10' for the site plan, in PDF. The DXF carries one layer per line type (exterior wall, new wall, property line, setback, easement, dimension, note) so a designer can continue in any CAD program with the line weights intact.</p>
+      <figure class="diagram">
+        <div class="plate"><img src="assets/img/sheet-a1.png" alt="A full floor plan sheet from the engine: plan at the left, areas table and legend at the right, title block down the right edge, sheet number A-1." width="1260" height="900"></div>
+        <figcaption>Sheet A-1 from the bundled sample project. The house and lot are made up; every number on it is invented.</figcaption>
+      </figure>
+      <figure class="diagram">
+        <div class="plate"><img src="assets/img/sheet-a2.png" alt="A full site and roof plan sheet: the lot with property lines, setbacks, the existing residence and a new unit at the left, the roof plan at the right, north arrow and title block." width="1260" height="900"></div>
+        <figcaption>Sheet A-2, site and roof plan, from the same sample.</figcaption>
+      </figure>
+    </section>
+
+    <section>
+      <h2>What it does not do</h2>
+      <p>We would rather you knew the edges before you paid for anything.</p>
+      <ul class="limits">
+        <li><strong>It is not a survey.</strong> The site plan is drawn from your measurements and the deed. Where a city requires a licensed survey, it still does.</li>
+        <li><strong>It is not a stamped drawing.</strong> Structural sheets, the Title 24 energy report and any soils work come from licensed professionals. The set is what they and the plan checker start from.</li>
+        <li><strong>No elevations or interior layouts yet.</strong> The current version draws the cover, site and roof plan, and the floor plan of the new work. Elevations are on the list.</li>
+        <li><strong>Simple shapes.</strong> Buildings are modelled as rectangles on a rectangular lot. An L-shaped house is two rectangles; an odd lot gets a note for the drafter.</li>
+        <li><strong>Building-code and structural rules are not checked.</strong> The check covers the zoning standards: area, coverage, setbacks, size, height, and the exceptions the code allows.</li>
+        <li><strong>A check is only as good as its rule file</strong>, and a rule file is only as good as the person who reviewed it. That is why every rule carries its source, and why you can see the review record.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Who it is for</h2>
+      <ul>
+        <li><strong>Owners</strong> who want to know what their lot allows before paying for design, and who want a set they can take to a designer or a builder with the code check already done.</li>
+        <li><strong>Designers and builders</strong> who want the site plan, the areas and the code check done once, correctly, with DXFs they can build on.</li>
+        <li><strong>Anyone with an unpermitted unit</strong> built before 2020 who needs a set to legalise it.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Timing and price</h2>
+      <p>The lot check is free: send the address and what you want to build and you get the zoning, the rules that apply and a fixed price within two working days. The intake list follows the same day you accept. Once your answers are in, the set is usually back within two weeks, longer the first time we work in a city whose rule file has to be built and reviewed.</p>
+      <p><a class="btn" href="start.html">Check my lot <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+    </section>
+  </div>
+</article>

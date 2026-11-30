@@ -1,0 +1,43 @@
+# Render Blueprint: two static sites built from web/src by web/build.py.
+# In Render: New > Blueprint > pick this repo and branch. Render creates both services.
+# Each gets a free <name>.onrender.com URL; add custom domains in each service's Settings.
+services:
+  - type: web
+    name: casita-permit
+    runtime: static
+    buildCommand: pip install markdownify && python3 web/build.py
+    staticPublishPath: web/california
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.0
+    buildFilter:
+      paths:
+        - web/**
+        - render.yaml
+    headers:
+      - path: /assets/*
+        name: Cache-Control
+        value: public, max-age=604800
+      - path: /*
+        name: X-Frame-Options
+        value: SAMEORIGIN
+
+  - type: web
+    name: second-unit-austin
+    runtime: static
+    buildCommand: pip install markdownify && python3 web/build.py
+    staticPublishPath: web/austin
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.0
+    buildFilter:
+      paths:
+        - web/**
+        - render.yaml
+    headers:
+      - path: /assets/*
+        name: Cache-Control
+        value: public, max-age=604800
+      - path: /*
+        name: X-Frame-Options
+        value: SAMEORIGIN

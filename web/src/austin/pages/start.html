@@ -1,0 +1,61 @@
+title: Check my lot
+description: Send the address and what you want to build. Within two working days you get the zoning, the rules that apply and a fixed price for the drawing set.
+---
+<div class="guide-hero">
+  <div class="measure">
+    <p class="kicker">Start</p>
+    <h1>Check my lot</h1>
+    <p class="lede">Send the address and what you have in mind. Within two working days you get the zoning, the rules that apply to the lot, and a fixed price for the drawing set. The check is free and there is nothing to sign.</p>
+  </div>
+</div>
+
+<div class="wrap intake">
+  <form name="lot-check" method="POST" action="#" data-netlify="true" netlify-honeypot="company" data-email="hello@secondunitaustin.com">
+    <input type="hidden" name="form-name" value="lot-check">
+    <p style="display:none"><label>Leave this empty <input name="company"></label></p>
+    <div class="field row">
+      <div class="field"><label for="name">Your name</label><input id="name" name="name" required autocomplete="name"></div>
+      <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" required autocomplete="email"></div>
+    </div>
+    <div class="field row">
+      <div class="field"><label for="phone">Phone <span class="hint">(optional)</span></label><input id="phone" name="phone" type="tel" autocomplete="tel"></div>
+      <div class="field"><label for="city">City</label><input id="city" name="city" required placeholder="Austin" value="Austin"></div>
+    </div>
+    <div class="field"><label for="address">Property address</label><input id="address" name="address" required autocomplete="street-address"></div>
+    <div class="field">
+      <span class="hint" style="font-weight:600;color:var(--ink)">What do you want to build?</span>
+      <div class="radio">
+        <label><input type="radio" name="project" value="New detached ADU" checked><span>New detached ADU</span></label>
+        <label><input type="radio" name="project" value="Attached ADU"><span>Attached ADU</span></label>
+        <label><input type="radio" name="project" value="Garage or room conversion"><span>Garage or room conversion</span></label>
+        <label><input type="radio" name="project" value="Third unit"><span>A third unit</span></label>
+        <label><input type="radio" name="project" value="Permit an existing unit"><span>Permit an existing unit</span></label>
+      </div>
+    </div>
+    <div class="field row">
+      <div class="field"><label for="lot">Lot size, if you know it</label><input id="lot" name="lot" placeholder="7,200 sq ft"></div>
+      <div class="field"><label for="unit">Unit size you have in mind</label><input id="unit" name="unit" placeholder="600 sq ft, one bedroom"></div>
+    </div>
+    <div class="field">
+      <label for="notes">Anything else</label>
+      <textarea id="notes" name="notes" placeholder="What is on the lot now, whether there is an alley or a big tree, any deed restrictions you know of, when you hope to build, any drawings you already have."></textarea>
+    </div>
+    <div class="field">
+      <label><input type="checkbox" name="consent" required> You may email me about this lot. No newsletters.</label>
+    </div>
+    <div class="sent" role="status"></div>
+    <button class="btn" type="submit">Send the lot check</button>
+    <p class="hint">Prefer email? Send the same details to <a href="mailto:hello@secondunitaustin.com">hello@secondunitaustin.com</a>.</p>
+  </form>
+
+  <aside class="what">
+    <h2>What happens next</h2>
+    <ol>
+      <li><strong>We look up the lot.</strong> Zoning district and lot size on Property Profile, overlays and neighbourhood plan, whether the lot is inside the city limits, and whether Austin Energy serves it.</li>
+      <li><strong>You get the rules and a price</strong> within two working days: the unit count the lot allows, the cover and setback numbers, the reviews the unit adds, and a fixed price for the set.</li>
+      <li><strong>You measure.</strong> An intake list tells you exactly what to measure, photograph and bring. Most owners finish it in an afternoon.</li>
+      <li><strong>The check and the set.</strong> A pass or fail on each rule, then the cover sheet, site and roof plan, and floor plan, as PDF and DXF, usually within two weeks.</li>
+    </ol>
+    <p class="sources">Nothing in the lot check is legal advice, and the set is not a survey or a stamped drawing. We tell you which licensed professionals the application will ask for on your lot.</p>
+  </aside>
+</div>

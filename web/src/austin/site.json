@@ -1,0 +1,33 @@
+{
+  "brand": "Second Unit Austin",
+  "where": "Austin, Texas",
+  "tagline": "Permit drawing sets for backyard units and garage conversions inside Austin's city limits, checked against the HOME rules.",
+  "base_url": "https://www.secondunitaustin.com/",
+  "fonts_url": "https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap",
+  "nav": [
+    [
+      "index",
+      "Home"
+    ],
+    [
+      "guide",
+      "Austin ADU rules"
+    ],
+    [
+      "process",
+      "How it works"
+    ]
+  ],
+  "cta": "Check my lot",
+  "guide_short": "Building an ADU in Austin",
+  "email": "hello@secondunitaustin.com",
+  "phone": "000-000-0000",
+  "city_line": "Austin, Texas",
+  "legal_name": "Second Unit Austin",
+  "legal_note": "A working brand name; replace before launch.",
+  "area_served": "Austin, Texas",
+  "service_name": "ADU permit drawing set, Austin",
+  "llms_summary": "Second Unit Austin prepares first permit drawing sets (cover sheet with code check, site plan, floor plan; PDF and DXF) for second and third dwelling units on single-family lots inside Austin's city limits under the HOME amendments. Rules are extracted from City of Austin pages with a source link, approved by a person, then run by the drawkit permit engine. Key facts: up to three units on an SF-1, SF-2 or SF-3 lot of 5,750 sq ft or more; one unit only between 1,800 and 5,750 sq ft; 40% building cover and 45% impervious cover; 15 ft front setback, 5 ft rear at an alley; no parking required; Austin Water service verification and an address come before the application; trees of 19 inches or more add a tree review; short-term rental allowed with a licence since October 2025.",
+  "published": "2026-11-18",
+  "modified": "2026-11-25"
+}
