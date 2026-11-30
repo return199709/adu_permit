@@ -12,7 +12,7 @@ note: Plain-language guidance with a source link per rule. Not a survey, a stamp
 ---
 # Know what your lot allows before you pay for design.
 
-Enter your lot size and see what Austin's HOME rules give you: how many homes, how much building and paving is left, and the setbacks that apply, each linked to the city page. Then we draw the permit set Residential Plan Review expects.
+Enter your lot size and see what Austin's HOME rules give you.
 
 - **3 homes, On one SF lot.** Zoned SF-1, SF-2 or SF-3 and 5,750 sq ft or more: up to three homes, the house included, attached or detached in any mix.
 - **40 %, Building cover.** Buildings may cover 40% of a two- or three-unit lot, and roofs, drives and walks together 45%. Garages count toward both.
@@ -21,17 +21,11 @@ Enter your lot size and see what Austin's HOME rules give you: how many homes, h
 
 ## Quick lot check
 
-The first pass our engine runs, in your browser: how many units the lot can hold, how much building and paving you have left, and the setbacks that apply. Overlays, deed restrictions and a big tree can change the answer. The results update as you type, and nothing you enter leaves the page.
-
 *The form is interactive on the HTML page at https://www.secondunitaustin.com/#check. Machines can call `window.aduLotCheck(input)` from https://www.secondunitaustin.com/assets/check.js, or read the rules at https://www.secondunitaustin.com/rules.json.*
 
 ## From the city's code to a drawing set
 
-The permit set comes out of a pipeline built for exactly this job. Each step leaves a record, so you and the city's reviewer can see where every number and every line came from.
-
 ## Every rule links to the page it came from
-
-We read the city's ADU and HOME pages, the code interpretations that explain them, and the residential application itself, and turn them into a rule file. Each rule carries a short quote and the link to its page; a quote that cannot be found word for word on that page is flagged, not trusted.
 
 - A person reads each rule against its source and approves it before it is used
 - The file records who approved it and when
@@ -46,15 +40,11 @@ We read the city's ADU and HOME pages, the code interpretations that explain the
 
 ## Pass or fail on each line, before anything is drawn
 
-Your measurements are tested against the approved rules: unit count, building cover, impervious cover, setbacks on each side, floor-area ratio and height. Where the code treats a case differently, such as the 5-foot rear setback at an alley, the check applies it instead of failing you.
-
 - A short intake list tells you what to measure and photograph: meters, cleanout, trees, lines
 - Most owners finish it in an afternoon
 - The result goes on the cover sheet as a table the reviewer can read
 
 ## Sheets Residential Plan Review expects to see
-
-A cover sheet with the scope and the code check, a site plan with the property lines, setbacks, meters, cleanout and root zones, and a floor plan of the new unit. PDF for the AB+C portal, DXF so your designer can keep working in CAD.
 
 [More on the process, and what the set does not include](https://www.secondunitaustin.com/process.html)
 
@@ -81,8 +71,6 @@ Not for the permit. A garage turned into a full unit is permitted as new constru
 No. It is a first drawing set a plan reviewer can read: it is not a survey, and it is not a stamped structural or energy drawing. We tell you which of those the application will ask for on your lot.
 
 ## Start with the lot
-
-Send the address and what you want to build. Within two working days you get the zoning, the rules that apply, and a fixed price for the set.
 
 Email [hello@secondunitaustin.com](mailto:hello@secondunitaustin.com)  
 or call [000-000-0000](tel:0000000000)

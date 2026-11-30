@@ -1,6 +1,5 @@
-# Render Blueprint: two static sites built from web/src by web/build.py.
-# In Render: New > Blueprint > pick this repo and branch. Render creates both services.
-# Each gets a free <name>.onrender.com URL; add custom domains in each service's Settings.
+# Render Blueprint: two static sites built from web/src by web/build.py, plus the intake API
+# that receives the "Check my lot" form. In Render: New > Blueprint > pick this repo and branch.
 services:
   - type: web
     name: casita-permit
@@ -18,9 +17,6 @@ services:
       - path: /assets/*
         name: Cache-Control
         value: public, max-age=604800
-      - path: /*
-        name: X-Frame-Options
-        value: SAMEORIGIN
 
   - type: web
     name: second-unit-austin
@@ -38,6 +34,31 @@ services:
       - path: /assets/*
         name: Cache-Control
         value: public, max-age=604800
-      - path: /*
-        name: X-Frame-Options
-        value: SAMEORIGIN
+
+  # Backend for the intake form. Both sites post to https://lot-check-api.onrender.com/submit
+  # (set in web/src/<site>/site.json as api_url; change it if Render gives the service another URL).
+  - type: web
+    name: lot-check-api
+    runtime: python
+    plan: free
+    rootDir: web/api
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.0
+      - key: ALLOWED_ORIGINS
+        value: https://casita-permit.onrender.com,https://second-unit-austin.onrender.com
+      - key: ADMIN_TOKEN
+        generateValue: true
+      - key: RESEND_API_KEY
+        sync: false
+      - key: NOTIFY_EMAIL
+        sync: false
+    # For submissions to survive deploys on a paid plan, add a disk and set DB_PATH:
+    # disk:
+    #   name: data
+    #   mountPath: /var/data
+    #   sizeGB: 1
+    # and envVars: - key: DB_PATH  value: /var/data/submissions.db

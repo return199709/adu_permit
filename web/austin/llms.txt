@@ -8,7 +8,7 @@ Every rule on this site links to the official page it comes from; rules were las
 
 ## Pages (Markdown)
 
-- [Austin ADU rules and permits for homeowners](https://www.secondunitaustin.com/guide.md): Whether your Austin lot can hold a second or third home under the HOME rules, what the city counts as a unit, coverage, setbacks, parking, utilities, trees and the permit path, with the official page behind each rule.
+- [Austin ADU rules and permits for homeowners](https://www.secondunitaustin.com/guide.md): Whether your Austin lot can hold a second or third home under the HOME rules, what counts as a unit, coverage, setbacks, parking, utilities, trees and the permit path, with the official page behind each rule.
 - [ADU permit drawing sets for Austin homeowners](https://www.secondunitaustin.com/index.md): Enter your lot size and see what Austin's HOME rules allow on it, with every rule linked to the city page. Then we draw the permit set Residential Plan Review expects.
 - [How a permit drawing set is made](https://www.secondunitaustin.com/process.md): From your city's code pages to a first drawing set in five steps, each with a record you can check: rules with sources, a human review, an intake list, a code check and the sheets.
 - [Check my lot](https://www.secondunitaustin.com/start.md): Send the address and what you want to build. Within two working days you get the zoning, the rules that apply and a fixed price for the drawing set.

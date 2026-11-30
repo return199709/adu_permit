@@ -12,7 +12,7 @@ note: Plain-language guidance with a source link per rule. Not a survey, a stamp
 ---
 # Know what your lot allows before you pay for design.
 
-Enter your lot size and see the ADU California guarantees you: size, setbacks, height, parking and fees, each linked to the statute. Then we draw the permit set your plan checker expects.
+Enter your lot size and see what California guarantees you.
 
 - **800 sq ft, Guaranteed size.** No lot-coverage, floor-area or open-space rule can stop a unit this size. Detached units can go to 1,200 sq ft.
 - **4 ft, Side and rear setbacks.** The most a city can ask of a new unit. A converted garage or shed keeps the setbacks it already has.
@@ -21,17 +21,11 @@ Enter your lot size and see the ADU California guarantees you: size, setbacks, h
 
 ## Quick lot check
 
-The first pass our engine runs, in your browser. It uses the state floor only; your city's ordinance can allow more, and a few overlays can change the answer. The results update as you type, and nothing you enter leaves the page.
-
 *The form is interactive on the HTML page at https://www.casitapermit.com/#check. Machines can call `window.aduLotCheck(input)` from https://www.casitapermit.com/assets/check.js, or read the rules at https://www.casitapermit.com/rules.json.*
 
 ## From the city's code to a drawing set
 
-The permit set comes out of a pipeline built for exactly this job. Each step leaves a record, so you and your plan checker can see where every number and every line came from.
-
 ## Every rule links to the page it came from
-
-We read the pages your city publishes on ADUs and your zoning district, and turn them into a rule file. Each rule carries a short quote and the link to its page; a quote that cannot be found word for word on that page is flagged, not trusted.
 
 - A person reads each rule against its source and approves it before it is used
 - The file records who approved it and when
@@ -46,15 +40,11 @@ We read the pages your city publishes on ADUs and your zoning district, and turn
 
 ## Pass or fail on each line, before anything is drawn
 
-Your measurements are tested against the approved rules: floor area, lot coverage, setbacks on each side, unit size and height. Where the code allows an exception, the check says so instead of failing you.
-
 - A short intake list tells you exactly what to measure and photograph
 - Most owners finish it in an afternoon
 - The result goes on the cover sheet as a table the city can read
 
 ## Sheets a plan checker expects to see
-
-A cover sheet with the scope and the code check, a site and roof plan with the property lines and every setback, and a floor plan of the new work. PDF for submittal, DXF so your designer can keep working in CAD.
 
 [More on the process, and what the set does not include](https://www.casitapermit.com/process.html)
 
@@ -81,8 +71,6 @@ Yes. Our first reviewed rule file is for Claremont, where we are based, and the 
 The sheets are ordinary PDF plan sheets at standard scales, with the items a residential plan check looks for. What the city reviews is the content, and we build that content from its own checklist. Cities that offer pre-approved ADU plans still take site-specific sets like this one.
 
 ## Start with the lot
-
-Send the address and what you want to build. Within two working days you get the zoning, the rules that apply, and a fixed price for the set.
 
 Email [hello@casitapermit.com](mailto:hello@casitapermit.com)  
 or call [000-000-0000](tel:0000000000)

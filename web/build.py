@@ -294,7 +294,7 @@ def build_site(site):
               % (cfg['brand'], cfg['published'], human_date(cfg['published']), cfg['modified'], human_date(cfg['modified'])))
     for fn in pages:
         head, body = read_page(os.path.join(pages_dir, fn))
-        body = body.replace('{{byline}}', byline)
+        body = body.replace('{{byline}}', byline).replace('{{api_url}}', cfg.get('api_url', ''))
         slug = fn[:-5]
         if slug == 'guide':
             toc = re.search(r'<nav class="toc"[^>]*>.*?<ol>(.*?)</ol>', body, re.S)

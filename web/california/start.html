@@ -82,13 +82,13 @@
   <div class="measure">
     <p class="kicker">Start</p>
     <h1>Check my lot</h1>
-    <p class="lede">Send the address and what you have in mind. Within two working days you get the zoning, the rules that apply to the lot, and a fixed price for the drawing set. The check is free and there is nothing to sign.</p>
+    <p class="lede">Send the address and what you want to build. You get the rules that apply and a fixed price within two working days.</p>
   </div>
 </div>
 
-<div class="wrap intake">
-  <form name="lot-check" method="POST" action="#" data-netlify="true" netlify-honeypot="company" data-email="hello@casitapermit.com">
-    <input type="hidden" name="form-name" value="lot-check">
+<div class="wrap intake single">
+  <form name="lot-check" method="POST" action="https://lot-check-api.onrender.com/submit" data-api="https://lot-check-api.onrender.com" data-email="hello@casitapermit.com">
+    <input type="hidden" name="site" value="california">
     <p style="display:none"><label>Leave this empty <input name="company"></label></p>
     <div class="field row">
       <div class="field"><label for="name">Your name</label><input id="name" name="name" required autocomplete="name"></div>
@@ -118,23 +118,12 @@
       <textarea id="notes" name="notes" placeholder="What is on the lot now, whether there is an HOA, when you hope to build, any drawings you already have."></textarea>
     </div>
     <div class="field">
-      <label><input type="checkbox" name="consent" required> You may email me about this lot. No newsletters.</label>
+      <label><input type="checkbox" name="consent" required> You may email me about this lot.</label>
     </div>
     <div class="sent" role="status"></div>
-    <button class="btn" type="submit">Send the lot check</button>
-    <p class="hint">Prefer email? Send the same details to <a href="mailto:hello@casitapermit.com">hello@casitapermit.com</a>.</p>
+    <button class="btn big" type="submit">Send <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    
   </form>
-
-  <aside class="what">
-    <h2>What happens next</h2>
-    <ol>
-      <li><strong>We look up the lot.</strong> Zoning district, overlays, the coastal zone, fire hazard and historic status, and whether your city's ordinance is one we have already read.</li>
-      <li><strong>You get the rules and a price</strong> within two working days: the state floor, your city's standards on top of it, the questions the pages leave open, and a fixed price for the set.</li>
-      <li><strong>You measure.</strong> An intake list tells you exactly what to measure, photograph and bring. Most owners finish it in an afternoon.</li>
-      <li><strong>The check and the set.</strong> A pass or fail on each rule, then the cover sheet, site and roof plan, and floor plan, as PDF and DXF, usually within two weeks.</li>
-    </ol>
-    <p class="sources">Nothing in the lot check is legal advice, and the set is not a survey or a stamped drawing. We tell you which licensed professionals your city will want to see before the permit issues.</p>
-  </aside>
 </div>
 
 </main>

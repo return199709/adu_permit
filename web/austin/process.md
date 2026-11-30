@@ -24,17 +24,17 @@ From the pages your city publishes to a first drawing set, in five steps. Each o
 
 ## What a rule looks like
 
-This is one rule from our first rule file, for a California city, as the checker sees it; the Austin file is built the same way from the HOME pages and the code interpretations. The quote and the link are what a reviewer checks; the parameters are what the check runs on.
+One rule from the Austin file, as the checker sees it.
 
-Rule `max_lot_coverage`, Claremont RS districts
+Rule `building_cover_two_unit`, Austin SF districts
 
 |  |  |
 | --- | --- |
-| Rule | Buildings, carports, covered patios and decks more than 3 ft above grade may cover at most 35% of the lot. |
-| Checked as | Lot coverage ≤ 35%, counting living space, garage, covered patio and accessory buildings. |
-| Quote | “Calculation shall include all areas of the lot covered by any buildings including carports” |
-| Source | [Claremont Municipal Code, RS Single-Family Residential Districts, maximum lot coverage](https://ecode360.com/43834000) |
-| Exception | A Minor Exception Permit can allow up to 20% more lot coverage, decided by staff after owners within 300 ft are notified. |
+| Rule | On a two- or three-unit lot, buildings, garages and carports may cover at most 40% of the lot. |
+| Checked as | Building cover ≤ 40% of lot area. |
+| Quote | Captured word for word from the page at review. |
+| Source | [City of Austin, HOME Amendments](https://www.austintexas.gov/development-services/home-amendments) |
+| Also | Impervious cover ≤ 45%, same source. |
 | Status | Draft, awaiting review. The check will not use it until a person has approved it. |
 
 ## What is in the set

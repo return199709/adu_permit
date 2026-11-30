@@ -83,9 +83,6 @@
     var bar2 = document.createElement('div'); bar2.className = 'progress'; document.body.appendChild(bar2);
     function prog() { var h = document.documentElement; var p = h.scrollTop / (h.scrollHeight - h.clientHeight); bar2.style.width = (p * 100).toFixed(2) + '%'; }
     window.addEventListener('scroll', prog, { passive: true }); prog();
-    article.querySelectorAll('section[id] > h2').forEach(function (h) {
-      var a = document.createElement('a'); a.className = 'anchor'; a.href = '#' + h.parentNode.id; a.textContent = '#'; a.setAttribute('aria-label', 'Link to this section'); h.appendChild(a);
-    });
     var links = document.querySelectorAll('.side a[href^="#"]');
     if (links.length && 'IntersectionObserver' in window) {
       var map = {}; links.forEach(function (l) { map[l.getAttribute('href').slice(1)] = l; });
@@ -110,58 +107,28 @@
     show(0);
   });
 
-  // Intake form: show a confirmation in place when a host handles it; otherwise fall back to mail.
+  // Intake form: post as JSON to the API and confirm in place.
   var intake = document.querySelector('.intake form');
   if (intake) {
+    var sent = intake.querySelector('.sent');
     intake.addEventListener('submit', function (e) {
-      if (intake.getAttribute('data-netlify') && location.hostname.indexOf('netlify') === -1 && location.protocol !== 'https:') {
-        e.preventDefault(); var s = intake.querySelector('.sent'); if (s) { s.style.display = 'block'; s.textContent = 'This preview has no form backend. On the live site the request is sent and you see a confirmation here; for now, email the same details to ' + (intake.getAttribute('data-email') || 'us') + '.'; }
-      }
+      var api = intake.getAttribute('data-api');
+      if (!api || !window.fetch) return; // no API configured: let the browser post the form
+      e.preventDefault();
+      var btn = intake.querySelector('button[type=submit]'); if (btn) btn.disabled = true;
+      var data = {}; new FormData(intake).forEach(function (v, k) { data[k] = v; });
+      fetch(api.replace(/\/$/, '') + '/submit', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
+        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .then(function () {
+          intake.querySelectorAll('.field, button').forEach(function (el) { el.style.display = 'none'; });
+          if (sent) { sent.style.display = 'block'; sent.innerHTML = '<b>Sent.</b> We look up the lot and reply to ' + (data.email || 'you') + ' within two working days.'; }
+        })
+        .catch(function () {
+          if (btn) btn.disabled = false;
+          if (sent) { sent.style.display = 'block'; sent.textContent = 'That did not send. Email the same details to ' + (intake.getAttribute('data-email') || 'us') + ' and we will take it from there.'; }
+        });
     });
   }
-
-  // Slideshow for the key numbers: auto-advance, pause on hover, dots, arrows, keyboard.
-  document.querySelectorAll('.slides').forEach(function (sl) {
-    var slides = sl.querySelectorAll('.slide'), dots = sl.querySelectorAll('.dot'), i = 0, timer, dur = 5200;
-    sl.style.setProperty('--dur', dur + 'ms');
-    function show(n) {
-      var prev = i; i = (n + slides.length) % slides.length;
-      slides.forEach(function (s, j) {
-        s.classList.remove('leaving');
-        if (j === i) s.setAttribute('data-active', ''); else { if (j === prev && prev !== i) s.classList.add('leaving'); s.removeAttribute('data-active'); }
-      });
-      dots.forEach(function (d, j) { if (j === i) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); });
-      var n2 = slides[i].querySelector('[data-count]'); if (n2) countUp(n2);
-      restart();
-    }
-    function restart() { clearInterval(timer); if (!reduce) timer = setInterval(function () { show(i + 1); }, dur); }
-    dots.forEach(function (d, j) { d.addEventListener('click', function () { show(j); }); });
-    var prevB = sl.querySelector('.prev'), nextB = sl.querySelector('.next');
-    if (prevB) prevB.addEventListener('click', function () { show(i - 1); });
-    if (nextB) nextB.addEventListener('click', function () { show(i + 1); });
-    sl.addEventListener('mouseenter', function () { sl.classList.add('paused'); clearInterval(timer); });
-    sl.addEventListener('mouseleave', function () { sl.classList.remove('paused'); restart(); });
-    sl.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') show(i + 1); if (e.key === 'ArrowLeft') show(i - 1); });
-    // start when it scrolls into view
-    if (io) { var started = false; var sio = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting && !started) { started = true; show(0); sio.disconnect(); } }); }, { threshold: .4 }); sio.observe(sl); } else show(0);
-    slides.forEach(function (s) { s.querySelectorAll('[data-count]').forEach(function (el) { if (cio) cio.unobserve(el); }); });
-  });
-
-  // Every text element rises in as it scrolls into view.
-  (function () {
-    var sel = 'h1, h2, h3, h4, p, li, dt, dd, summary, .field, .float, .sheet-card, .rule-card, .btn, .proof, .byline, .sources, caption, tr';
-    var skip = '.hero .load, .result, .pane, .slide, .site-nav, .site-foot, .side, .mock';
-    var els = Array.prototype.slice.call(document.querySelectorAll('main ' + sel.split(', ').join(', main ')));
-    els = els.filter(function (el) { return !el.closest(skip) && !el.querySelector(sel.replace(/, /g, ',')) ; });
-    // elements that themselves contain text elements are skipped so children animate individually
-    els.forEach(function (el) {
-      var idx = (el.parentNode.__tcount = (el.parentNode.__tcount || 0) + 1) - 1;
-      el.classList.add('t'); el.style.setProperty('--i', Math.min(idx, 8));
-    });
-    if (reduce || !('IntersectionObserver' in window)) { els.forEach(function (el) { el.classList.add('in'); }); return; }
-    var tio = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); tio.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
-    els.forEach(function (el) { tio.observe(el); });
-  })();
 
   window.fmt = function (n, unit) { if (n === null || n === undefined || isNaN(n)) return '—'; var s = Math.round(n).toLocaleString('en-US'); return unit ? s + ' ' + unit : s; };
 })();
