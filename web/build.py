@@ -63,7 +63,7 @@ LAYOUT = """<!DOCTYPE html>
 <body class="page-{slug}">
 <header class="site-head">
   <div class="wrap">
-    <a class="wordmark" href="index.html"><span class="glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9H3z"/><path d="M14 20v-6h-4v6"/></svg></span><span><span class="name">{brand}</span><span class="where">{where}</span></span></a>
+    <a class="wordmark" href="index.html"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="pt-{slug}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbfbfa"/><stop offset=".3" stop-color="#c9ccd0"/><stop offset=".55" stop-color="#8f949a"/><stop offset=".75" stop-color="#d4d7da"/><stop offset="1" stop-color="#9a9fa5"/></linearGradient></defs><g fill="none" stroke="url(#pt-{slug})" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 11l9-7 9 7v9H3z"/><path d="M14 20v-6h-4v6"/></g></svg><span class="name">{brand}</span></a>
     <button class="menu-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
     <nav class="site-nav" id="nav" aria-label="Site">
 {nav}
@@ -77,7 +77,7 @@ LAYOUT = """<!DOCTYPE html>
 <footer class="site-foot">
   <div class="wrap">
     <div>
-      <a class="wordmark" href="index.html"><span class="glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9H3z"/><path d="M14 20v-6h-4v6"/></svg></span><span><span class="name">{brand}</span><span class="where">{where}</span></span></a>
+      <a class="wordmark" href="index.html"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="pt-{slug}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbfbfa"/><stop offset=".3" stop-color="#c9ccd0"/><stop offset=".55" stop-color="#8f949a"/><stop offset=".75" stop-color="#d4d7da"/><stop offset="1" stop-color="#9a9fa5"/></linearGradient></defs><g fill="none" stroke="url(#pt-{slug})" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 11l9-7 9 7v9H3z"/><path d="M14 20v-6h-4v6"/></g></svg><span class="name">{brand}</span></a>
       <p class="tagline">{tagline}</p>
     </div>
     <div>

@@ -70,18 +70,13 @@ code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .86em; 
 .center { text-align: center; }
 
 /* ---------- Header ---------- */
-.site-head { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--paper) 55%, transparent); backdrop-filter: saturate(1.3) blur(16px); -webkit-backdrop-filter: saturate(1.3) blur(16px); transition: box-shadow .3s; }
-.site-head.scrolled { box-shadow: 0 1px 0 var(--line), 0 20px 40px -30px rgba(43,48,54,.3); }
+.site-head { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--paper) 55%, transparent); backdrop-filter: saturate(1.2) blur(18px); -webkit-backdrop-filter: saturate(1.2) blur(18px); -webkit-mask-image: linear-gradient(to bottom, #000 60%, transparent); mask-image: linear-gradient(to bottom, #000 60%, transparent); padding-bottom: 1.25rem; margin-bottom: -1.25rem; }
 .site-head .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; min-height: 4.75rem; }
-.wordmark { text-decoration: none; display: flex; align-items: center; gap: .7rem; line-height: 1; }
-.wordmark .glyph {
-  width: 2.1rem; height: 2.1rem; flex: none; display: grid; place-items: center;
-  background: linear-gradient(155deg, #fbfbfa 0%, #e3e4e3 22%, #b9bcbf 48%, #d9dbdc 64%, #9fa3a7 82%, #e9eaea 100%);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.95), inset 0 -1px 0 rgba(0,0,0,.18), inset 1px 0 0 rgba(255,255,255,.5), 0 6px 14px -6px rgba(43,48,54,.5), 0 1px 2px rgba(43,48,54,.2);
-}
-.wordmark .glyph svg { width: 1.15rem; height: 1.15rem; stroke: #4a4f55; }
-.wordmark .name { font-size: 1.15rem; font-weight: 600; letter-spacing: -0.02em; display: block; color: var(--ink-strong); }
-.wordmark .where { font-size: .72rem; color: var(--ink-mute); display: block; margin-top: .2rem; }
+.wordmark { text-decoration: none; display: flex; align-items: center; gap: .6rem; line-height: 1; }
+.wordmark .glyph { width: 1.9rem; height: 1.9rem; flex: none; opacity: .9; transition: opacity .3s; }
+.wordmark:hover .glyph { opacity: 1; }
+.wordmark .name { font-size: 1.15rem; font-weight: 600; letter-spacing: -0.02em; display: block; background: linear-gradient(120deg, #4a4f56 0%, #7c8188 35%, #5a5f66 55%, #8d9298 80%, #50555c 100%); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; opacity: .9; mix-blend-mode: multiply; }
+.wordmark .where { display: none; }
 .site-nav { display: flex; align-items: center; gap: 1.6rem; }
 .site-nav a { text-decoration: none; font-weight: 500; font-size: .95rem; color: var(--ink-soft); padding: .35rem 0; position: relative; transition: color .2s; }
 .site-nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1.5px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform .3s var(--ease); }
@@ -474,12 +469,13 @@ figure.diagram figcaption { font-size: .88rem; color: var(--ink-mute); margin-to
 }
 @media (max-width: 40rem) {
   body { font-size: 1rem; }
-  .site-nav { display: none; position: absolute; left: 1.5rem; right: 1.5rem; top: calc(100% + .25rem); flex-direction: column; align-items: stretch; gap: 0; padding: .75rem 1.25rem; background: var(--glass-bg); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); box-shadow: var(--glass-edge), var(--glass-shadow-lg); }
+  .site-nav { display: none; position: absolute; left: 1.5rem; right: 1.5rem; top: calc(100% + .25rem); flex-direction: column; align-items: stretch; gap: 0; padding: .75rem 1.25rem; background: color-mix(in srgb, var(--paper) 94%, white); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); box-shadow: var(--glass-shadow-lg); }
   .site-nav.open { display: flex; }
   .site-nav a { padding: .75rem 0; border-bottom: 1px solid var(--line); }
   .site-nav a::after { display: none; }
   .site-nav .btn { margin: .75rem 0 0; }
   .menu-toggle { display: inline-block; }
+  .site-head { -webkit-mask-image: none; mask-image: none; padding-bottom: 0; margin-bottom: 0; }
   .site-foot .wrap { grid-template-columns: 1fr; }
   .hero { padding-top: 3rem; }
   .bar { flex-wrap: wrap; padding: .75rem 1rem; }
