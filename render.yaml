@@ -35,30 +35,7 @@ services:
         name: Cache-Control
         value: public, max-age=604800
 
-  # Backend for the intake form. Both sites post to https://lot-check-api.onrender.com/submit
-  # (set in web/src/<site>/site.json as api_url; change it if Render gives the service another URL).
-  - type: web
-    name: lot-check-api
-    runtime: python
-    plan: free
-    rootDir: web/api
-    buildCommand: pip install -r requirements.txt
-    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
-    healthCheckPath: /health
-    envVars:
-      - key: PYTHON_VERSION
-        value: 3.12.0
-      - key: ALLOWED_ORIGINS
-        value: https://casita-permit.onrender.com,https://second-unit-austin.onrender.com
-      - key: ADMIN_TOKEN
-        generateValue: true
-      - key: RESEND_API_KEY
-        sync: false
-      - key: NOTIFY_EMAIL
-        sync: false
-    # For submissions to survive deploys on a paid plan, add a disk and set DB_PATH:
-    # disk:
-    #   name: data
-    #   mountPath: /var/data
-    #   sizeGB: 1
-    # and envVars: - key: DB_PATH  value: /var/data/submissions.db
+  # The intake form needs no backend: it posts to Web3Forms, which emails each submission to
+  # the address that owns the access key (free up to 250 a month). Put the key in
+  # web/src/<site>/site.json as form_key. A self-hosted alternative lives in web/api/ (see its
+  # README) if you ever want submissions stored on your own server.

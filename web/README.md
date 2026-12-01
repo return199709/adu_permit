@@ -64,8 +64,9 @@ No dependencies beyond Python 3. Fonts load from Google Fonts; everything else i
 
 - Replace the placeholder brand names, emails, phone numbers and `base_url` in each `site.json`
   (check the domain and trademark first), then rebuild.
-- The intake form on `start.html` is wired for Netlify Forms (`data-netlify="true"`). On another host,
-  point its `action` at Formspree, Basin, or your own endpoint, or swap it for a mailto link.
+- The intake form on `start.html` posts to Web3Forms and is emailed to you. Get a free access key at
+  web3forms.com by entering the inbox address (hello@…), paste it into `form_key` in `web/src/<site>/site.json`,
+  rebuild. No server. The optional self-hosted backend in `web/api/` is documented in its README.
 - Both guides say "Published November 2026, checked November 2026". Update the dates when the rules
   are re-checked; the Austin HOME rules are under amendment.
 - The Austin rule file in `drawkit/permit/` has not been built or reviewed yet; the site describes the

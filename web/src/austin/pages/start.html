@@ -10,10 +10,13 @@ description: Send the address and what you want to build. Within two working day
 </div>
 
 <div class="wrap intake single">
-  <form name="lot-check" method="POST" action="{{api_url}}/submit" data-api="{{api_url}}" data-email="hello@secondunitaustin.com">
+  <form name="lot-check" method="POST" action="{{form_endpoint}}" data-endpoint="{{form_endpoint}}" data-email="hello@secondunitaustin.com">
+    <input type="hidden" name="access_key" value="{{form_key}}">
+    <input type="hidden" name="subject" value="Lot check request">
+    <input type="hidden" name="from_name" value="Second Unit Austin website">
     <input type="hidden" name="site" value="austin">
-    <p style="display:none"><label>Leave this empty <input name="company"></label></p>
-    <div class="field row">
+    <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
+        <div class="field row">
       <div class="field"><label for="name">Your name</label><input id="name" name="name" required autocomplete="name"></div>
       <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" required autocomplete="email"></div>
     </div>

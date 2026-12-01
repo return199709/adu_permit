@@ -112,13 +112,13 @@
   if (intake) {
     var sent = intake.querySelector('.sent');
     intake.addEventListener('submit', function (e) {
-      var api = intake.getAttribute('data-api');
-      if (!api || !window.fetch) return; // no API configured: let the browser post the form
+      var api = intake.getAttribute('data-endpoint');
+      if (!api || !window.fetch) return; // no endpoint configured: let the browser post the form
       e.preventDefault();
       var btn = intake.querySelector('button[type=submit]'); if (btn) btn.disabled = true;
       var data = {}; new FormData(intake).forEach(function (v, k) { data[k] = v; });
-      fetch(api.replace(/\/$/, '') + '/submit', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
-        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      fetch(api, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data) })
+        .then(function (r) { return r.json().then(function (j) { if (!r.ok || j.success === false) throw new Error(j.message || r.status); return j; }); })
         .then(function () {
           intake.querySelectorAll('.field, button').forEach(function (el) { el.style.display = 'none'; });
           if (sent) { sent.style.display = 'block'; sent.innerHTML = '<b>Sent.</b> We look up the lot and reply to ' + (data.email || 'you') + ' within two working days.'; }

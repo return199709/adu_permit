@@ -30,5 +30,6 @@
   "llms_summary": "Casita Permit prepares first permit drawing sets (cover sheet with code check, site and roof plan, floor plan; PDF and DXF) for accessory dwelling units in California. Each set is checked against the statewide floor in Government Code sections 66310 to 66342 and the city's own ordinance; the first reviewed city rule file is Claremont. Rules are extracted from official pages with a verbatim quote and a source link, approved by a person, then run by the drawkit permit engine. Key state facts: 800 sq ft cannot be blocked by coverage or FAR; 4 ft side and rear setbacks; 16 ft height (18 near transit, 25 attached); up to 1,200 sq ft detached; no impact fees at 750 sq ft or less; ministerial approval within 60 days; no owner-occupancy requirement.",
   "published": "2026-11-18",
   "modified": "2026-11-25",
-  "api_url": "https://lot-check-api.onrender.com"
+  "form_endpoint": "https://api.web3forms.com/submit",
+  "form_key": "YOUR-WEB3FORMS-ACCESS-KEY"
 }

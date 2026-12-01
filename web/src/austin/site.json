@@ -30,5 +30,6 @@
   "llms_summary": "Second Unit Austin prepares first permit drawing sets (cover sheet with code check, site plan, floor plan; PDF and DXF) for second and third dwelling units on single-family lots inside Austin's city limits under the HOME amendments. Rules are extracted from City of Austin pages with a source link, approved by a person, then run by the drawkit permit engine. Key facts: up to three units on an SF-1, SF-2 or SF-3 lot of 5,750 sq ft or more; one unit only between 1,800 and 5,750 sq ft; 40% building cover and 45% impervious cover; 15 ft front setback, 5 ft rear at an alley; no parking required; Austin Water service verification and an address come before the application; trees of 19 inches or more add a tree review; short-term rental allowed with a licence since October 2025.",
   "published": "2026-11-18",
   "modified": "2026-11-25",
-  "api_url": "https://lot-check-api.onrender.com"
+  "form_endpoint": "https://api.web3forms.com/submit",
+  "form_key": "YOUR-WEB3FORMS-ACCESS-KEY"
 }
