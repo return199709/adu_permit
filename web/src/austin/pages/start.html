@@ -1,0 +1,53 @@
+title: Check my lot
+description: Send the address and what you want to build. Within two working days you get the zoning, the rules that apply and a fixed price for the drawing set.
+---
+<div class="guide-hero">
+  <div class="measure">
+    <p class="kicker">Start</p>
+    <h1>Check my lot</h1>
+    <p class="lede">Send the address and what you want to build. You get the rules that apply and a fixed price within two working days.</p>
+  </div>
+</div>
+
+<div class="wrap intake single">
+  <form name="lot-check" method="POST" action="{{form_endpoint}}" data-endpoint="{{form_endpoint}}" data-email="hello@secondunitaustin.com">
+    <input type="hidden" name="access_key" value="{{form_key}}">
+    <input type="hidden" name="subject" value="Lot check request">
+    <input type="hidden" name="from_name" value="Second Unit Austin website">
+    <input type="hidden" name="site" value="austin">
+    <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
+        <div class="field row">
+      <div class="field"><label for="name">Your name</label><input id="name" name="name" required autocomplete="name"></div>
+      <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" required autocomplete="email"></div>
+    </div>
+    <div class="field row">
+      <div class="field"><label for="phone">Phone <span class="hint">(optional)</span></label><input id="phone" name="phone" type="tel" autocomplete="tel"></div>
+      <div class="field"><label for="city">City</label><input id="city" name="city" required placeholder="Austin" value="Austin"></div>
+    </div>
+    <div class="field"><label for="address">Property address</label><input id="address" name="address" required autocomplete="street-address"></div>
+    <div class="field">
+      <span class="hint" style="font-weight:600;color:var(--ink)">What do you want to build?</span>
+      <div class="radio">
+        <label><input type="radio" name="project" value="New detached ADU" checked><span>New detached ADU</span></label>
+        <label><input type="radio" name="project" value="Attached ADU"><span>Attached ADU</span></label>
+        <label><input type="radio" name="project" value="Garage or room conversion"><span>Garage or room conversion</span></label>
+        <label><input type="radio" name="project" value="Third unit"><span>A third unit</span></label>
+        <label><input type="radio" name="project" value="Permit an existing unit"><span>Permit an existing unit</span></label>
+      </div>
+    </div>
+    <div class="field row">
+      <div class="field"><label for="lot">Lot size, if you know it</label><input id="lot" name="lot" placeholder="7,200 sq ft"></div>
+      <div class="field"><label for="unit">Unit size you have in mind</label><input id="unit" name="unit" placeholder="600 sq ft, one bedroom"></div>
+    </div>
+    <div class="field">
+      <label for="notes">Anything else</label>
+      <textarea id="notes" name="notes" placeholder="What is on the lot now, whether there is an alley or a big tree, any deed restrictions you know of, when you hope to build, any drawings you already have."></textarea>
+    </div>
+    <div class="field">
+      <label><input type="checkbox" name="consent" required> You may email me about this lot.</label>
+    </div>
+    <div class="sent" role="status"></div>
+    <button class="btn big" type="submit">Send <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    
+  </form>
+</div>

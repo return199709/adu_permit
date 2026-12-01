@@ -1,0 +1,30 @@
+# Casita Permit
+
+> Permit drawing sets for accessory dwelling units anywhere in California, checked against the state floor and your city's own rules.
+
+Casita Permit prepares first permit drawing sets (cover sheet with code check, site and roof plan, floor plan; PDF and DXF) for accessory dwelling units in California. Each set is checked against the statewide floor in Government Code sections 66310 to 66342 and the city's own ordinance; the first reviewed city rule file is Claremont. Rules are extracted from official pages with a verbatim quote and a source link, approved by a person, then run by the drawkit permit engine. Key state facts: 800 sq ft cannot be blocked by coverage or FAR; 4 ft side and rear setbacks; 16 ft height (18 near transit, 25 attached); up to 1,200 sq ft detached; no impact fees at 750 sq ft or less; ministerial approval within 60 days; no owner-occupancy requirement.
+
+Every rule on this site links to the official page it comes from; rules were last checked on 2026-11-25. The site is not a survey, a stamped drawing, or legal advice. Prices: the lot check is free; the drawing set is quoted per lot.
+
+## Pages (Markdown)
+
+- [California ADU rules and permits for homeowners](https://www.casitapermit.com/guide.md): What California guarantees on almost every lot, what your city still decides, how many units you can add, size, setbacks, height, parking, fees and the 60-day permit, with the official page behind each rule.
+- [ADU permit drawing sets for California homeowners](https://www.casitapermit.com/index.md): Enter your lot size and see the unit California guarantees you, with every rule linked to the statute. Then we draw the permit set your plan checker expects.
+- [How a permit drawing set is made](https://www.casitapermit.com/process.md): From your city's code pages to a first drawing set in five steps, each with a record you can check: rules with sources, a human review, an intake list, a code check and the sheets.
+- [Check my lot](https://www.casitapermit.com/start.md): Send the address and what you want to build. Within two working days you get the zoning, the rules that apply and a fixed price for the drawing set.
+
+## Data
+
+- [rules.json](https://www.casitapermit.com/rules.json): California ADU rules as JSON, one object per rule with id, topic, plain-language rule, numeric params and a source URL.
+- [check.js](https://www.casitapermit.com/assets/check.js): the quick lot check as a pure function, `window.aduLotCheck(input) -> result` (JSON). Inputs and outputs are documented at the top of the file.
+- [sitemap.xml](https://www.casitapermit.com/sitemap.xml)
+
+## Contact
+
+- Email: hello@casitapermit.com
+- Phone: 000-000-0000
+- Claremont, California
+
+## Optional
+
+- [llms-full.txt](https://www.casitapermit.com/llms-full.txt): every page above in one file.

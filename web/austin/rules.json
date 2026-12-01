@@ -1,0 +1,283 @@
+{
+ "$schema": "https://www.secondunitaustin.com/rules.schema.json",
+ "jurisdiction": "City of Austin, Texas (inside the city limits)",
+ "jurisdiction_code": "US-TX-AUSTIN",
+ "scope": "Standards for a second or third dwelling unit on a lot zoned SF-1, SF-2 or SF-3 under the HOME amendments to the Land Development Code. Overlays, neighbourhood plans and deed restrictions can change the answer.",
+ "checked": "2026-11-25",
+ "publisher": "Second Unit Austin",
+ "status": "summary",
+ "status_note": "A plain-language summary with a source link per rule. It is not the reviewed rule file the drawing engine runs on; that file is built from the same pages with a verbatim quote and a human approval per rule.",
+ "units": {
+  "length": "ft",
+  "area": "sqft"
+ },
+ "rules": [
+  {
+   "id": "atx_definition_unit",
+   "topic": "definition",
+   "rule": "A space is a dwelling unit when it has habitable space, a full bathroom (toilet, sink, tub or shower) and permanent cooking (a range or cooktop installed in place, with a sink or dishwasher outside the bathroom). A microwave or hot plate is not permanent cooking.",
+   "params": {},
+   "source": {
+    "title": "Code Interpretation CI2026-0003, Dwelling Unit Components",
+    "url": "https://austin.widen.net/s/hvchzfq2kg/cil_ci2026-0003_dwelling-units"
+   }
+  },
+  {
+   "id": "atx_units_home_lot",
+   "topic": "unit_count",
+   "rule": "A lot zoned SF-1, SF-2 or SF-3 of at least 5,750 square feet may have up to three dwelling units, the existing house included, attached or detached in any combination.",
+   "params": {
+    "zones": [
+     "SF-1",
+     "SF-2",
+     "SF-3"
+    ],
+    "min_lot_sqft": 5750,
+    "max_units": 3
+   },
+   "source": {
+    "title": "HOME Amendments (Phase 1)",
+    "url": "https://www.austintexas.gov/development-services/home-amendments"
+   }
+  },
+  {
+   "id": "atx_units_small_lot",
+   "topic": "unit_count",
+   "rule": "A lot zoned SF-1, SF-2 or SF-3 of at least 1,800 and under 5,750 square feet qualifies for one dwelling unit under the small-lot rules; no ADU.",
+   "params": {
+    "min_lot_sqft": 1800,
+    "max_lot_sqft_exclusive": 5750,
+    "max_units": 1
+   },
+   "source": {
+    "title": "HOME Amendments (Phase 2)",
+    "url": "https://www.austintexas.gov/development-services/home-amendments"
+   }
+  },
+  {
+   "id": "atx_overlays",
+   "topic": "unit_count",
+   "rule": "A neighbourhood conservation district, neighbourhood plan, conditional overlay or other combining district controls where it conflicts with the HOME rules. Deed restrictions are not reviewed by the city and can bar a unit the zoning allows.",
+   "params": {},
+   "source": {
+    "title": "Code Interpretation CI2026-0002; Deed Restrictions and Development",
+    "url": "https://www.austintexas.gov/development-services/deed-restrictions-and-development"
+   }
+  },
+  {
+   "id": "atx_building_cover",
+   "topic": "coverage",
+   "rule": "On a two- or three-unit lot, buildings, garages and carports may cover at most 40 percent of the lot.",
+   "params": {
+    "max_building_cover": 0.4
+   },
+   "source": {
+    "title": "HOME Amendments",
+    "url": "https://www.austintexas.gov/development-services/home-amendments"
+   }
+  },
+  {
+   "id": "atx_impervious_cover",
+   "topic": "coverage",
+   "rule": "On a two- or three-unit lot, impervious cover (roofs, driveways, walks, patios) may be at most 45 percent of the lot.",
+   "params": {
+    "max_impervious_cover": 0.45
+   },
+   "source": {
+    "title": "HOME Amendments",
+    "url": "https://www.austintexas.gov/development-services/home-amendments"
+   }
+  },
+  {
+   "id": "atx_far_subchapter_f",
+   "topic": "floor_area",
+   "rule": "Inside the Subchapter F boundary, floor area is capped as a ratio to lot area for the site, for each unit, and on a three-unit lot for any two units together. Enclosed space over 6 feet of clear height counts; open carports and porches do not.",
+   "params": {
+    "counted_min_clear_height_ft": 6
+   },
+   "source": {
+    "title": "Residential New Construction and Addition Permit Application, floor-area worksheet",
+    "url": "https://www.austintexas.gov/page/interactive-guide-residential-new-construction-and-addition-permit-application"
+   }
+  },
+  {
+   "id": "atx_setback_front",
+   "topic": "setback",
+   "rule": "Two- and three-unit lots have a 15-foot front setback.",
+   "params": {
+    "front_ft": 15
+   },
+   "source": {
+    "title": "HOME Amendments; Ordinance No. 20231207-001",
+    "url": "https://www.austintexas.gov/development-services/home-amendments"
+   }
+  },
+  {
+   "id": "atx_setback_rear",
+   "topic": "setback",
+   "rule": "The rear setback is the base zoning district's, reduced to 5 feet where the rear lot line abuts an alley or a lot zoned for multifamily use.",
+   "params": {
+    "rear_district_ft_sf": 10,
+    "rear_at_alley_ft": 5
+   },
+   "source": {
+    "title": "Code Interpretation CI2026-0002",
+    "url": "https://www.austintexas.gov/development-services/code-interpretations"
+   }
+  },
+  {
+   "id": "atx_setback_side",
+   "topic": "setback",
+   "rule": "Side setbacks follow the base zoning district (5 feet in SF-1, SF-2 and SF-3). Zoning sets no minimum distance between units; the building code's fire-separation rules apply.",
+   "params": {
+    "side_district_ft_sf": 5
+   },
+   "source": {
+    "title": "Code Interpretation CI2026-0002; CI2026-0003",
+    "url": "https://www.austintexas.gov/development-services/code-interpretations"
+   }
+  },
+  {
+   "id": "atx_height",
+   "topic": "height",
+   "rule": "Height follows the base zoning district. The 32-foot Subchapter F limit applies to a single-family use, not to a two- or three-unit lot.",
+   "params": {
+    "subchapter_f_single_family_ft": 32
+   },
+   "source": {
+    "title": "HOME Amendments",
+    "url": "https://www.austintexas.gov/development-services/home-amendments"
+   }
+  },
+  {
+   "id": "atx_street_entrance",
+   "topic": "site",
+   "rule": "A two- or three-unit site needs at least one street-facing entrance. A house whose front is unchanged is exempt unless the new unit is visible from the street.",
+   "params": {},
+   "source": {
+    "title": "Code Interpretation CI2026-0002",
+    "url": "https://www.austintexas.gov/development-services/code-interpretations"
+   }
+  },
+  {
+   "id": "atx_meters",
+   "topic": "utilities",
+   "rule": "Each dwelling unit may have at most one water meter, one electric meter and one gas meter. Meters and wastewater cleanouts may not be under a driveway or sidewalk; private plumbing may not cross a lot line.",
+   "params": {
+    "max_meters_per_unit": 1
+   },
+   "source": {
+    "title": "Code Interpretation CI2026-0003",
+    "url": "https://austin.widen.net/s/hvchzfq2kg/cil_ci2026-0003_dwelling-units"
+   }
+  },
+  {
+   "id": "atx_parking",
+   "topic": "parking",
+   "rule": "No off-street parking is required. If provided on a two- or three-unit lot, front-yard impervious cover is capped at 40 percent, at most four spaces may be in the front yard, and a garage or carport may not sit between the street and the front wall of the house.",
+   "params": {
+    "required_spaces": 0,
+    "front_yard_paving_max": 0.4,
+    "front_yard_spaces_max": 4
+   },
+   "source": {
+    "title": "Ordinance No. 20231102-028; Code Interpretation CI2026-0001",
+    "url": "https://www.austintexas.gov/development-services/code-interpretations"
+   }
+  },
+  {
+   "id": "atx_water_verification",
+   "topic": "process",
+   "rule": "Austin Water must verify water and wastewater service (WWWSPV) through the AB+C portal, with a plot plan, before the building permit application; the determination letter and stamped plot plan go in with the application.",
+   "params": {},
+   "source": {
+    "title": "Water and Wastewater Service Plan Verification instructions",
+    "url": "https://www.austintexas.gov/sites/default/files/files/Water/Taps/WWWSPV-Instructions-(english).pdf"
+   }
+  },
+  {
+   "id": "atx_address_electric",
+   "topic": "process",
+   "rule": "Each unit with its own meter needs an address from Address Management Services before the application, and an Austin Energy Electric Service Planning Application; Austin Energy reviews the plot plan for clearance from lines, poles and easements.",
+   "params": {},
+   "source": {
+    "title": "Apply for Electric Service (Austin Energy)",
+    "url": "https://austinenergy.com/contractors/electric-service-design-and-planning"
+   }
+  },
+  {
+   "id": "atx_trees",
+   "topic": "trees",
+   "rule": "A tree 19 inches or more in diameter at 4.5 feet is protected. Its critical root zone radius in feet equals the diameter in inches; no impact in the inner quarter, no cut or fill over 4 inches in the inner half, and half of the full zone preserved. A protected tree adds a tree review to the permit.",
+   "params": {
+    "protected_min_diameter_in": 19,
+    "measure_height_ft": 4.5,
+    "crz_radius_ft_per_inch": 1,
+    "half_crz_max_cut_fill_in": 4
+   },
+   "source": {
+    "title": "Trees on Residential Property",
+    "url": "https://www.austintexas.gov/development-services/trees-residential-property"
+   }
+  },
+  {
+   "id": "atx_permit_path",
+   "topic": "process",
+   "rule": "A new unit or a garage converted to a unit is permitted as new construction through the Residential New Construction and Addition application: confirm the lot, request an address, get the Austin Water letter, apply, pay plan review and answer comments, activate the permits, pass the final inspection for the certificate of occupancy.",
+   "params": {
+    "steps": 7,
+    "permit_lapse_days_without_inspection": 180
+   },
+   "source": {
+    "title": "Additional Dwelling Units, How to Apply",
+    "url": "https://www.austintexas.gov/page/adu"
+   }
+  },
+  {
+   "id": "atx_tiny_home",
+   "topic": "definition",
+   "rule": "A tiny home of 400 square feet or less (loft excluded) on a permanent foundation with its own address and services may be one of the units; a tiny home on wheels is a recreational vehicle and may not be.",
+   "params": {
+    "max_area_sqft": 400
+   },
+   "source": {
+    "title": "HOME Amendments",
+    "url": "https://www.austintexas.gov/development-services/home-amendments"
+   }
+  },
+  {
+   "id": "atx_short_term_rental",
+   "topic": "occupancy",
+   "rule": "Since October 1, 2025 a short-term rental (under 30 consecutive days) is allowed with any residential use, an ADU included, with an operator's licence per rental; on a site with three or fewer units one person may operate up to two. There is no owner-occupancy requirement.",
+   "params": {
+    "effective": "2025-10-01",
+    "short_term_max_days": 30,
+    "max_licences_per_operator_small_site": 2
+   },
+   "source": {
+    "title": "Short-Term Rentals",
+    "url": "https://www.austintexas.gov/development-services/short-term-rentals"
+   }
+  },
+  {
+   "id": "atx_etj",
+   "topic": "jurisdiction",
+   "rule": "In the extraterritorial jurisdiction the city does not zone land, so the HOME rules do not apply; check the lot's jurisdiction on Property Profile.",
+   "params": {},
+   "source": {
+    "title": "Property Profile",
+    "url": "https://maps.austintexas.gov/PropertyProfile/"
+   }
+  }
+ ],
+ "local_rule_files": [
+  {
+   "jurisdiction": "Austin, TX",
+   "status": "sources listed; rule file not yet built or reviewed",
+   "source": "https://www.austintexas.gov/page/adu"
+  }
+ ],
+ "canonical": "https://www.secondunitaustin.com/rules.json",
+ "html_guide": "https://www.secondunitaustin.com/guide.html",
+ "markdown_guide": "https://www.secondunitaustin.com/guide.md"
+}

@@ -1,0 +1,30 @@
+# Second Unit Austin
+
+> Permit drawing sets for backyard units and garage conversions inside Austin's city limits, checked against the HOME rules.
+
+Second Unit Austin prepares first permit drawing sets (cover sheet with code check, site plan, floor plan; PDF and DXF) for second and third dwelling units on single-family lots inside Austin's city limits under the HOME amendments. Rules are extracted from City of Austin pages with a source link, approved by a person, then run by the drawkit permit engine. Key facts: up to three units on an SF-1, SF-2 or SF-3 lot of 5,750 sq ft or more; one unit only between 1,800 and 5,750 sq ft; 40% building cover and 45% impervious cover; 15 ft front setback, 5 ft rear at an alley; no parking required; Austin Water service verification and an address come before the application; trees of 19 inches or more add a tree review; short-term rental allowed with a licence since October 2025.
+
+Every rule on this site links to the official page it comes from; rules were last checked on 2026-11-25. The site is not a survey, a stamped drawing, or legal advice. Prices: the lot check is free; the drawing set is quoted per lot.
+
+## Pages (Markdown)
+
+- [Austin ADU rules and permits for homeowners](https://www.secondunitaustin.com/guide.md): Whether your Austin lot can hold a second or third home under the HOME rules, what counts as a unit, coverage, setbacks, parking, utilities, trees and the permit path, with the official page behind each rule.
+- [ADU permit drawing sets for Austin homeowners](https://www.secondunitaustin.com/index.md): Enter your lot size and see what Austin's HOME rules allow on it, with every rule linked to the city page. Then we draw the permit set Residential Plan Review expects.
+- [How a permit drawing set is made](https://www.secondunitaustin.com/process.md): From your city's code pages to a first drawing set in five steps, each with a record you can check: rules with sources, a human review, an intake list, a code check and the sheets.
+- [Check my lot](https://www.secondunitaustin.com/start.md): Send the address and what you want to build. Within two working days you get the zoning, the rules that apply and a fixed price for the drawing set.
+
+## Data
+
+- [rules.json](https://www.secondunitaustin.com/rules.json): Austin, Texas ADU rules as JSON, one object per rule with id, topic, plain-language rule, numeric params and a source URL.
+- [check.js](https://www.secondunitaustin.com/assets/check.js): the quick lot check as a pure function, `window.aduLotCheck(input) -> result` (JSON). Inputs and outputs are documented at the top of the file.
+- [sitemap.xml](https://www.secondunitaustin.com/sitemap.xml)
+
+## Contact
+
+- Email: hello@secondunitaustin.com
+- Phone: 000-000-0000
+- Austin, Texas
+
+## Optional
+
+- [llms-full.txt](https://www.secondunitaustin.com/llms-full.txt): every page above in one file.
