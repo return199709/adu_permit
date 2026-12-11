@@ -180,7 +180,7 @@ code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .86em; 
 .panel { padding: clamp(1.5rem, 4vw, 3.5rem) 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 
 /* Slides: the four key numbers as an animated, illustrated slideshow */
-.slides { position: relative; max-width: 58rem; margin: 0 auto; }
+.slides { position: relative; max-width: 58rem; margin: 0 auto; overflow-x: clip; }
 .slides .track { position: relative; min-height: 20rem; }
 .slide { position: absolute; inset: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 3rem; align-items: center; opacity: 0; visibility: hidden; transform: translateX(60px); transition: opacity .7s var(--ease), transform .8s var(--ease), visibility 0s .8s; }
 .slide[data-active] { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; position: relative; }

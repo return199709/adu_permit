@@ -7,7 +7,7 @@ jurisdiction: Austin, Texas
 published: 2026-11-18
 checked: 2026-11-25
 rules_json: https://www.secondunitaustin.com/rules.json
-contact: hello@secondunitaustin.com
+contact: leanadan20@gmail.com
 note: Plain-language guidance with a source link per rule. Not a survey, a stamped drawing, or legal advice.
 ---
 # Building an ADU in Austin
