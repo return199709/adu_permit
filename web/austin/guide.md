@@ -182,5 +182,5 @@ Sources: [Property Profile](https://maps.austintexas.gov/PropertyProfile/) (City
 
 ## Start with the lot
 
-Email [hello@secondunitaustin.com](mailto:hello@secondunitaustin.com)  
-or call [000-000-0000](tel:0000000000)
+Email [leanadan20@gmail.com](mailto:leanadan20@gmail.com)  
+or call [734-239-1392](tel:7342391392)

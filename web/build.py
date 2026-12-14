@@ -294,7 +294,8 @@ def build_site(site):
               % (cfg['brand'], cfg['published'], human_date(cfg['published']), cfg['modified'], human_date(cfg['modified'])))
     for fn in pages:
         head, body = read_page(os.path.join(pages_dir, fn))
-        body = body.replace('{{byline}}', byline).replace('{{form_endpoint}}', cfg.get('form_endpoint', '')).replace('{{form_key}}', cfg.get('form_key', ''))
+        body = body.replace('{{byline}}', byline).replace('{{form_endpoint}}', cfg.get('form_endpoint', '')).replace('{{form_key}}', cfg.get('form_key', ''))\
+                    .replace('{{email}}', cfg['email']).replace('{{phone}}', cfg['phone']).replace('{{phone_tel}}', re.sub(r'\D', '', cfg['phone']))
         slug = fn[:-5]
         if slug == 'guide':
             toc = re.search(r'<nav class="toc"[^>]*>.*?<ol>(.*?)</ol>', body, re.S)
