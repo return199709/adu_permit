@@ -1,0 +1,35 @@
+{
+  "brand": "Casita Permit",
+  "where": "California",
+  "tagline": "Permit drawing sets for accessory dwelling units anywhere in California, checked against the state floor and your city's own rules.",
+  "base_url": "https://www.casitapermit.com/",
+  "fonts_url": "https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap",
+  "nav": [
+    [
+      "index",
+      "Home"
+    ],
+    [
+      "guide",
+      "California ADU rules"
+    ],
+    [
+      "process",
+      "How it works"
+    ]
+  ],
+  "cta": "Check my lot",
+  "guide_short": "Building an ADU in California",
+  "email": "hello@casitapermit.com",
+  "phone": "000-000-0000",
+  "city_line": "Claremont, California",
+  "legal_name": "Casita Permit",
+  "legal_note": "A working brand name; replace before launch.",
+  "area_served": "California",
+  "service_name": "ADU permit drawing set, California",
+  "llms_summary": "Casita Permit prepares first permit drawing sets (cover sheet with code check, site and roof plan, floor plan; PDF and DXF) for accessory dwelling units in California. Each set is checked against the statewide floor in Government Code sections 66310 to 66342 and the city's own ordinance; the first reviewed city rule file is Claremont. Rules are extracted from official pages with a verbatim quote and a source link, approved by a person, then run by the drawkit permit engine. Key state facts: 800 sq ft cannot be blocked by coverage or FAR; 4 ft side and rear setbacks; 16 ft height (18 near transit, 25 attached); up to 1,200 sq ft detached; no impact fees at 750 sq ft or less; ministerial approval within 60 days; no owner-occupancy requirement.",
+  "published": "2026-11-18",
+  "modified": "2026-11-25",
+  "form_endpoint": "https://api.web3forms.com/submit",
+  "form_key": "YOUR-WEB3FORMS-ACCESS-KEY"
+}
