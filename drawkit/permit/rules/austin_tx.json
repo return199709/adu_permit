@@ -1,0 +1,47 @@
+{
+  "jurisdiction": {"name": "Austin", "state": "TX", "zone": "SF-3"},
+  "_note": "Draft rules for a two- or three-unit lot under the HOME amendments, written from the city's HOME page and LDC 25-2 site development standards for SF-1 to SF-3. Every rule is unreviewed: run  python permit.py review drawkit/permit/rules/austin_tx.json --approve all --by \"Your Name\"  after checking each against its source. Quotes are left empty on purpose; capture them word for word at review.",
+  "rules": [
+    {"id": "building_cover_two_unit", "kind": "max_lot_coverage", "params": {"fraction": 0.40, "counts": ["living", "garage", "covered_patio", "accessory"]},
+     "text": "Buildings may cover at most 40% of a two- or three-unit lot.", "applies_to": ["adu", "addition"],
+     "source": {"title": "City of Austin, HOME amendments (Phase 1)", "url": "https://www.austintexas.gov/development-services/home-amendments", "section": "Site development standards", "quote": ""}},
+    {"id": "front_setback", "kind": "setback", "params": {"side": "front", "feet": 15},
+     "text": "The front setback on a two- or three-unit lot is 15 feet.", "applies_to": ["adu", "addition"],
+     "source": {"title": "City of Austin, HOME amendments (Phase 1)", "url": "https://www.austintexas.gov/development-services/home-amendments", "section": "Setbacks", "quote": ""}},
+    {"id": "rear_setback", "kind": "setback", "params": {"side": "rear", "feet": 10},
+     "text": "The rear setback is the district's, 10 feet in SF-1 to SF-3; it is 5 feet where the rear line is on an alley (see the note).", "applies_to": ["adu", "addition"],
+     "source": {"title": "Austin Land Development Code 25-2-492, site development regulations", "url": "https://library.municode.com/tx/austin/codes/code_of_ordinances?nodeId=TIT25LADE_CH25-2ZO_SUBCHAPTER_C_USEDERE_ART6DEST", "section": "25-2-492", "quote": ""}},
+    {"id": "interior_side_setback", "kind": "setback", "params": {"side": "interior_side", "feet": 5},
+     "text": "The interior side setback in SF-1 to SF-3 is 5 feet.", "applies_to": ["adu", "addition"],
+     "source": {"title": "Austin Land Development Code 25-2-492, site development regulations", "url": "https://library.municode.com/tx/austin/codes/code_of_ordinances?nodeId=TIT25LADE_CH25-2ZO_SUBCHAPTER_C_USEDERE_ART6DEST", "section": "25-2-492", "quote": ""}},
+    {"id": "street_side_setback", "kind": "setback", "params": {"side": "street_side", "feet": 15},
+     "text": "The street side setback on a corner lot in SF-1 to SF-3 is 15 feet.", "applies_to": ["adu", "addition"],
+     "source": {"title": "Austin Land Development Code 25-2-492, site development regulations", "url": "https://library.municode.com/tx/austin/codes/code_of_ordinances?nodeId=TIT25LADE_CH25-2ZO_SUBCHAPTER_C_USEDERE_ART6DEST", "section": "25-2-492", "quote": ""}},
+    {"id": "district_height", "kind": "max_height", "params": {"feet": 35},
+     "text": "The base district height limit in SF-3 is 35 feet; the 32-foot Subchapter F cap applies to a lot with one house, not to two or three units.", "applies_to": ["adu", "addition"],
+     "source": {"title": "Austin Land Development Code 25-2-492 and Subchapter F", "url": "https://library.municode.com/tx/austin/codes/code_of_ordinances?nodeId=TIT25LADE_CH25-2ZO_SUBCHAPTER_C_USEDERE_ART6DEST", "section": "25-2-492", "quote": ""}},
+    {"id": "alley_rear_setback", "kind": "note", "params": {},
+     "text": "Where the rear property line is on an alley, the rear setback is 5 feet; the drafter sets rear_setback.params.feet to 5 for that lot.", "applies_to": ["adu", "addition"],
+     "source": {"title": "City of Austin, HOME amendments (Phase 1)", "url": "https://www.austintexas.gov/development-services/home-amendments", "section": "Setbacks", "quote": ""}},
+    {"id": "impervious_cover", "kind": "note", "params": {"fraction": 0.45},
+     "text": "Impervious cover (roofs, drives, walks) may not exceed 45% of the lot; the site plan carries an impervious cover table.", "applies_to": ["adu", "addition"],
+     "source": {"title": "City of Austin, HOME amendments (Phase 1)", "url": "https://www.austintexas.gov/development-services/home-amendments", "section": "Site development standards", "quote": ""}},
+    {"id": "no_parking_minimum", "kind": "note", "params": {},
+     "text": "No off-street parking is required; if a space is added, front-yard paving is limited to 40% of the front yard.", "applies_to": ["adu", "addition"],
+     "source": {"title": "City of Austin, parking reform (2023)", "url": "https://www.austintexas.gov/development-services/home-amendments", "section": "Parking", "quote": ""}},
+    {"id": "protected_trees", "kind": "note", "params": {"protected_min_diameter_in": 19},
+     "text": "Trees 19 inches in diameter and over are protected; cut and fill inside the half critical root zone is limited to 4 inches and the zones go on the plot plan.", "applies_to": ["adu", "addition"],
+     "source": {"title": "Austin Environmental Criteria Manual, section 3", "url": "https://www.austintexas.gov/department/tree-ordinance", "section": "Tree protection", "quote": ""}}
+  ],
+  "submittal": [
+    {"id": "site_plan_cover_table", "sheet": "site plan", "text": "Building cover and impervious cover tables, existing and proposed, as a share of the lot.", "source": {"url": "https://www.austintexas.gov/development-services/home-amendments", "quote": ""}},
+    {"id": "site_plan_trees", "sheet": "site plan", "text": "Every protected tree with its diameter and half critical root zone.", "source": {"url": "https://www.austintexas.gov/department/tree-ordinance", "quote": ""}},
+    {"id": "site_plan_utilities", "sheet": "site plan", "text": "Water meter, sewer cleanout and the proposed service to the unit, for Austin Water service plan verification.", "source": {"url": "https://www.austintexas.gov/development-services/additional-dwelling-units", "quote": ""}},
+    {"id": "cover_sheet_compliance", "sheet": "title sheet", "text": "Zoning, lot area, unit count and a compliance table against the HOME standards.", "source": {"url": "https://www.austintexas.gov/development-services/home-amendments", "quote": ""}}
+  ],
+  "open_questions": [
+    "Whether the lot is inside the Subchapter F boundary (floor-area ratio caps for the site and each unit).",
+    "Whether a neighbourhood plan, overlay or deed restriction changes the unit count or setbacks.",
+    "Which base district height applies if the lot is not SF-3."
+  ]
+}

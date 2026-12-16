@@ -1,0 +1,34 @@
+{
+  "_note": "Every number here is a placeholder to set before launch. Prices are in whole dollars. The quote engine is deterministic: same request, same price.",
+  "currency": "usd",
+  "deposit_fraction": 0.5,
+  "jurisdictions": {
+    "austin_tx": {
+      "base": 1800,
+      "per_sqft": 0.90,
+      "sheets": ["T-1 Cover sheet with the compliance table", "A-1 Site and roof plan with cover calculations", "A-2 Floor plan"],
+      "pass_through": ["structural_stamp", "tree_survey", "survey"]
+    },
+    "claremont_ca": {
+      "base": 1600,
+      "per_sqft": 0.90,
+      "sheets": ["T-1 Cover sheet with the compliance table", "A-1 Site and roof plan", "A-2 Floor plan"],
+      "pass_through": ["structural_stamp", "energy_calcs", "survey"]
+    }
+  },
+  "adders": {
+    "attached":      {"label": "Attached unit (fire separation and existing-wall survey)", "amount": 350},
+    "conversion":    {"label": "Conversion of existing space (as-built drawings credited)", "amount": -300},
+    "second_story":  {"label": "Second story (two floor plans, stair and section)", "amount": 600},
+    "corner_lot":    {"label": "Corner lot (two street frontages on the site plan)", "amount": 150},
+    "alley":         {"label": "Alley access shown on the site plan", "amount": 0},
+    "protected_tree":{"label": "Protected tree: critical root zones plotted", "amount": 250},
+    "rush":          {"label": "Five-working-day turnaround", "amount": 500}
+  },
+  "pass_through": {
+    "structural_stamp": {"label": "Structural engineering, stamped (licensed engineer)", "estimate": 1500, "always": true},
+    "energy_calcs":     {"label": "Title 24 energy calculations (California)", "estimate": 450, "always": true},
+    "survey":           {"label": "Boundary survey, if you do not have one", "estimate": 900, "always": false},
+    "tree_survey":      {"label": "Tree survey by an arborist (trees 19 in and over)", "estimate": 400, "always": false, "when": "protected_tree"}
+  }
+}

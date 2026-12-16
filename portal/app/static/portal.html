@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quote and order · ADU permit drawing set</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --paper:#f5f3ee; --ink:#3a3f46; --strong:#2b3036; --soft:#5d636b; --mute:#8a9098; --accent:#3b5a77; --ok:#2f7a4f; --warn:#9a6b12; --stop:#a33b3b; --hair:rgba(58,63,70,.18);
+          --fx:linear-gradient(120deg,#2b3036 0%,#4a5160 55%,#5b5674 100%); }
+  * { box-sizing:border-box } html { background:var(--paper); color:var(--ink); font:16px/1.55 "Schibsted Grotesk", system-ui, sans-serif; -webkit-font-smoothing:antialiased }
+  body { margin:0; padding:3rem 1.25rem 6rem; max-width:52rem; margin-inline:auto }
+  h1, h2, h3 { font-weight:600; letter-spacing:-.01em; background:var(--fx); -webkit-background-clip:text; background-clip:text; color:transparent; margin:0 0 .5rem }
+  h1 { font-size:clamp(2rem,5vw,3rem); line-height:1.08 } h2 { font-size:1.6rem; margin-top:3rem } h3 { font-size:1.15rem; margin-top:1.5rem }
+  p { margin:.4rem 0 1rem; max-width:40rem } .mute { color:var(--mute); font-size:.9rem } .soft { color:var(--soft) }
+  a { color:var(--accent) }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(14rem,1fr)); gap:1.25rem 2rem; margin:1rem 0 }
+  label { display:block; font-size:.85rem; color:var(--soft); margin-bottom:.15rem }
+  input, select, textarea { width:100%; border:0; border-bottom:1px solid var(--hair); background:transparent; padding:.5rem 0; font:inherit; color:var(--strong); outline:none }
+  input:focus, select:focus, textarea:focus { border-bottom-color:var(--accent) }
+  .check { display:flex; gap:.6rem; align-items:center; font-size:.95rem; color:var(--strong); margin:.5rem 0 } .check input { width:auto }
+  .btn { display:inline-block; font-weight:700; color:var(--strong); background:none; border:0; padding:.3rem 0; cursor:pointer; font:inherit; font-weight:700; border-bottom:2px solid var(--strong); margin:1rem 1.5rem 0 0 }
+  .btn:hover { color:var(--accent); border-color:var(--accent) } .btn[disabled] { opacity:.4; cursor:default }
+  .btn.quiet { font-weight:500; border-bottom-width:1px }
+  .rows { margin:1rem 0 } .row { display:grid; grid-template-columns:11rem 1fr; gap:1rem; padding:.7rem 0; border-top:1px solid var(--hair) } .row:last-child { border-bottom:1px solid var(--hair) }
+  .row .k { color:var(--soft); font-size:.9rem } .row .v b { display:block; color:var(--strong); font-weight:600 } .row .v span { color:var(--soft); font-size:.9rem }
+  .flag { padding:.6rem 0; font-size:.95rem } .flag.note { color:var(--ok) } .flag.warn { color:var(--warn) } .flag.stop { color:var(--stop); font-weight:600 }
+  .price { font-size:1.4rem; color:var(--strong); font-weight:600 } .line { display:flex; justify-content:space-between; gap:1rem; padding:.35rem 0; border-top:1px solid var(--hair); font-size:.95rem }
+  .status { display:inline-block; font-size:.8rem; letter-spacing:.02em; color:var(--accent); font-weight:600 }
+  .hidden { display:none } .err { color:var(--stop); font-size:.95rem; margin:.5rem 0 }
+  table { border-collapse:collapse; width:100%; font-size:.9rem } td, th { text-align:left; padding:.4rem .5rem .4rem 0; border-top:1px solid var(--hair); vertical-align:top } th { color:var(--soft); font-weight:500 }
+  .OK { color:var(--ok) } .OVER { color:var(--stop); font-weight:600 } .NEEDS { color:var(--warn) }
+  .files li { padding:.3rem 0; border-top:1px solid var(--hair); font-size:.95rem } .files ul { list-style:none; padding:0; margin:.5rem 0 }
+  .hp { position:absolute; left:-9999px }
+</style>
+</head>
+<body>
+<main id="app">
+
+<section id="s-quote">
+  <h1>What will the drawing set cost on your lot?</h1>
+  <p class="soft">Enter the numbers you know. The quote is instant and holds for 30 days.</p>
+  <form id="quote-form" autocomplete="off">
+    <div class="grid">
+      <div><label>City</label><select name="jurisdiction" id="jur"></select></div>
+      <div><label>Zoning district</label><select name="zone" id="zone"></select></div>
+      <div><label>Lot area, sq ft</label><input name="lot_sqft" type="number" min="500" max="500000" required placeholder="7,500"></div>
+      <div><label>Existing building footprint, sq ft</label><input name="existing_footprint_sqft" type="number" min="0" placeholder="1,800"></div>
+      <div><label>Existing paving (drive, walks), sq ft</label><input name="existing_paving_sqft" type="number" min="0" placeholder="600"></div>
+      <div><label>House floor area, sq ft</label><input name="existing_sqft" type="number" min="0" placeholder="1,800"></div>
+      <div><label>New unit, sq ft</label><input name="unit_sqft" type="number" min="100" max="3000" required placeholder="650"></div>
+      <div><label>Kind</label><select name="kind"><option value="detached">Detached</option><option value="attached">Attached</option><option value="conversion">Conversion of existing space</option></select></div>
+      <div><label>Stories</label><select name="stories"><option value="1">One</option><option value="2">Two</option></select></div>
+    </div>
+    <div class="grid">
+      <label class="check"><input type="checkbox" name="corner_lot"> Corner lot</label>
+      <label class="check"><input type="checkbox" name="alley"> Alley at the rear</label>
+      <label class="check"><input type="checkbox" name="protected_tree"> A tree 19 in or wider near the site</label>
+      <label class="check"><input type="checkbox" name="near_transit"> Within a half mile of transit</label>
+      <label class="check"><input type="checkbox" name="has_survey"> I have a boundary survey</label>
+      <label class="check"><input type="checkbox" name="rush"> Five-working-day turnaround</label>
+    </div>
+    <input class="hp" name="company" tabindex="-1" autocomplete="off">
+    <button class="btn" type="submit">Get the quote →</button>
+    <div class="err" id="quote-err"></div>
+  </form>
+  <div id="quote-out" class="hidden"></div>
+</section>
+
+<section id="s-order" class="hidden">
+  <h2>Order the set</h2>
+  <p class="soft">We draw from your measurements and documents; the deposit starts the work.</p>
+  <form id="order-form" autocomplete="on">
+    <div class="grid">
+      <div><label>Your name</label><input name="name" required maxlength="120"></div>
+      <div><label>Email</label><input name="email" type="email" required></div>
+      <div><label>Phone (optional)</label><input name="phone" maxlength="40"></div>
+      <div><label>Property address</label><input name="address" required maxlength="200" placeholder="1200 Example St, Austin, TX 78704"></div>
+    </div>
+    <label class="check"><input type="checkbox" name="consent" required> I understand this is a first permit drawing set, not a survey or a stamped engineering drawing, and the price above is for the set alone.</label>
+    <input class="hp" name="company" tabindex="-1" autocomplete="off">
+    <button class="btn" type="submit">Create my order →</button>
+    <div class="err" id="order-err"></div>
+  </form>
+</section>
+
+<section id="s-status" class="hidden">
+  <h1 id="st-title">Your order</h1>
+  <p><span class="status" id="st-status"></span> <span class="mute" id="st-id"></span></p>
+  <p class="soft" id="st-note"></p>
+  <div id="st-link" class="mute"></div>
+
+  <h3>1. Documents</h3>
+  <p class="soft">A survey or plat, the appraisal record, and photos. PDF, JPEG, PNG or HEIC, 25 MB each.</p>
+  <form id="file-form" class="files">
+    <div class="grid"><div><label>Kind</label><select name="kind"><option value="survey">Survey</option><option value="plat">Plat or deed</option><option value="appraisal">Appraisal record</option><option value="photo">Photo</option><option value="plan">Existing plans</option><option value="other">Other</option></select></div>
+    <div><label>File</label><input type="file" name="file" required accept=".pdf,.jpg,.jpeg,.png,.heic"></div></div>
+    <button class="btn quiet" type="submit">Upload</button>
+    <button class="btn quiet" type="button" id="btn-extract">Read my documents and pre-fill the measurements</button>
+    <div class="err" id="file-err"></div>
+    <ul id="file-list"></ul>
+  </form>
+
+  <h3>2. Measurements</h3>
+  <p class="soft">Feet, from the property lines. x is from the west line, y from the north line. <span id="missing"></span></p>
+  <form id="intake-form" autocomplete="off">
+    <div class="grid">
+      <div><label>Lot width, ft (east–west)</label><input name="lot_width_ft" type="number" step="0.1"></div>
+      <div><label>Lot depth, ft (north–south)</label><input name="lot_depth_ft" type="number" step="0.1"></div>
+      <div><label>Street front is on the</label><select name="front"><option>north</option><option>east</option><option>south</option><option>west</option></select></div>
+      <div><label>Second street side (corner lots)</label><select name="street_side"><option value="">none</option><option>north</option><option>east</option><option>south</option><option>west</option></select></div>
+    </div>
+    <h3 style="margin-top:1rem">Existing house</h3>
+    <div class="grid">
+      <div><label>x, ft from west line</label><input name="house.x" type="number" step="0.1"></div><div><label>y, ft from north line</label><input name="house.y" type="number" step="0.1"></div>
+      <div><label>Width, ft</label><input name="house.w" type="number" step="0.1"></div><div><label>Depth, ft</label><input name="house.d" type="number" step="0.1"></div>
+    </div>
+    <h3 style="margin-top:1rem">New unit</h3>
+    <div class="grid">
+      <div><label>x, ft from west line</label><input name="unit.x" type="number" step="0.1"></div><div><label>y, ft from north line</label><input name="unit.y" type="number" step="0.1"></div>
+      <div><label>Width, ft</label><input name="unit.w" type="number" step="0.1"></div><div><label>Depth, ft</label><input name="unit.d" type="number" step="0.1"></div>
+      <div><label>Height to ridge, ft</label><input name="unit_height_ft" type="number" step="0.1"></div>
+    </div>
+    <div><label>Notes for the drafter</label><textarea name="notes" rows="2" maxlength="2000"></textarea></div>
+    <button class="btn quiet" type="submit">Save measurements</button>
+    <div class="err" id="intake-err"></div>
+  </form>
+
+  <h3>3. Deposit</h3>
+  <p class="soft" id="pay-note"></p>
+  <button class="btn" id="btn-pay">Pay the deposit →</button>
+  <div class="err" id="pay-err"></div>
+
+  <div id="st-result"></div>
+</section>
+
+</main>
+<script>
+(function () {
+  var API = location.origin;  // the portal page is served by the API; change this if you host the page elsewhere
+  var $ = function (s) { return document.querySelector(s); };
+  var qs = new URLSearchParams(location.search);
+  var state = { quote: null, order: null, token: qs.get('t') || sessionStorage.getItem('t_' + qs.get('order')) || '' };
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function money(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
+  function show(id) { ['s-quote', 'derivs', 's-order', 's-status'].forEach(function (s) { var el = document.getElementById(s); if (el) el.classList.toggle('hidden', s !== id); }); }
+  async function api(path, opts) {
+    opts = opts || {}; opts.headers = opts.headers || {};
+    if (state.token) opts.headers['X-Order-Token'] = state.token;
+    if (opts.body && !(opts.body instanceof FormData)) { opts.headers['Content-Type'] = 'application/json'; opts.body = JSON.stringify(opts.body); }
+    var r = await fetch(API + path, opts); var j = {}; try { j = await r.json(); } catch (e) {}
+    if (!r.ok) throw new Error(j.detail ? (typeof j.detail === 'string' ? j.detail : JSON.stringify(j.detail)) : r.status);
+    return j;
+  }
+  function formData(form) {
+    var o = {}; new FormData(form).forEach(function (v, k) { if (k === 'company') { o[k] = v; return; } var el = form.elements[k]; if (el.type === 'checkbox') o[k] = el.checked; else if (el.type === 'number') { if (v !== '') o[k] = Number(v); } else if (v !== '') o[k] = v; });
+    Array.prototype.forEach.call(form.querySelectorAll('input[type=checkbox]'), function (el) { if (el.name !== 'consent') o[el.name] = el.checked; });
+    return o;
+  }
+
+  // ---- jurisdictions
+  api('/jurisdictions').then(function (j) {
+    var sel = $('#jur'); Object.keys(j).forEach(function (k) { var o = document.createElement('option'); o.value = k; o.textContent = j[k].name; sel.appendChild(o); });
+    function zones() { var z = $('#zone'); z.innerHTML = ''; j[sel.value].zones.forEach(function (x) { var o = document.createElement('option'); o.value = x; o.textContent = x; z.appendChild(o); }); }
+    sel.addEventListener('change', zones); zones();
+  }).catch(function () {});
+
+  // ---- quote
+  $('#quote-form').addEventListener('submit', async function (e) {
+    e.preventDefault(); $('#quote-err').textContent = '';
+    var body = formData(this); body.stories = Number(body.stories);
+    try { state.quote = await api('/quote', { method: 'POST', body: body }); renderQuote(state.quote); } catch (err) { $('#quote-err').textContent = err.message; }
+  });
+  function renderQuote(q) {
+    var a = q.allowance, p = q.price, html = '<h2>What ' + esc(q.jurisdiction_name) + ' allows on this lot</h2><div class="rows">';
+    a.findings.forEach(function (f) { html += '<div class="row"><div class="k">' + esc(f.label) + '</div><div class="v"><b>' + esc(f.value) + '</b><span>' + esc(f.detail) + '</span></div></div>'; });
+    html += '</div>'; a.flags.forEach(function (f) { html += '<div class="flag ' + f.level + '">' + esc(f.message) + '</div>'; });
+    html += '<h2>The set</h2><p class="soft">' + q.scope.sheets.map(esc).join(' · ') + '</p>';
+    p.lines.forEach(function (l) { html += '<div class="line"><span>' + esc(l.label) + '</span><span>' + money(l.amount) + '</span></div>'; });
+    html += '<div class="line price"><span>Drawing set</span><span>' + money(p.total) + '</span></div>';
+    html += '<div class="line"><span>Deposit to start</span><span>' + money(p.deposit) + '</span></div>';
+    if (q.scope.third_party.length) { html += '<h3>Not in the set, from licensed engineers (estimates)</h3>'; q.scope.third_party.forEach(function (t) { html += '<div class="line"><span>' + esc(t.label) + '</span><span class="soft">about ' + money(t.estimate) + '</span></div>'; }); }
+    html += '<p class="mute">' + esc(q.scope.note) + ' Quote ' + esc(q.id) + '.</p>';
+    html += q.can_order ? '<button class="btn" id="btn-order">Order this set →</button>' : '<p class="flag stop">This lot does not qualify under the rules we draw to, so we cannot take the order online. Email us and we will look at the overlays.</p>';
+    var out = $('#quote-out'); out.innerHTML = html; out.classList.remove('hidden'); out.scrollIntoView({ behavior: 'smooth' });
+    var b = $('#btn-order'); if (b) b.addEventListener('click', function () { $('#s-order').classList.remove('hidden'); $('#s-order').scrollIntoView({ behavior: 'smooth' }); });
+  }
+
+  // ---- order
+  $('#order-form').addEventListener('submit', async function (e) {
+    e.preventDefault(); $('#order-err').textContent = '';
+    var body = formData(this); body.quote_id = state.quote.id; body.consent = this.elements.consent.checked; delete body.stories;
+    try {
+      var r = await api('/orders', { method: 'POST', body: body });
+      state.token = r.token; sessionStorage.setItem('t_' + r.id, r.token);
+      history.replaceState(null, '', '?order=' + r.id + '&t=' + r.token);
+      loadOrder(r.id);
+    } catch (err) { $('#order-err').textContent = err.message; }
+  });
+
+  // ---- status page
+  async function loadOrder(id) {
+    try { state.order = await api('/orders/' + id); } catch (err) { show('s-quote'); $('#quote-err').textContent = 'Order not found. Use the link from your email.'; return; }
+    show('s-status'); renderOrder(state.order);
+  }
+  var LABELS = { draft: 'Started', awaiting_payment: 'Awaiting the deposit', paid: 'Paid, queued for drawing', running: 'Drawing now', drawn: 'Drawn, in our review', needs_review: 'Drawn, in our review', needs_info: 'We need measurements', failed: 'On hold, we are looking at it', delivered: 'Ready to download' };
+  var NOTES = { draft: 'Upload your documents, confirm the measurements, then pay the deposit.', awaiting_payment: 'The drawing starts the moment the deposit clears.', paid: 'Usually under a minute.', running: 'Usually under a minute.', drawn: 'We check every sheet before releasing it. You will get an email.', needs_review: 'A rule needs a look before we release the set. You will get an email.', needs_info: 'Fill in the fields marked below and save; the drawing restarts on its own.', failed: 'Something in the measurements stopped the drawing. We will be in touch.', delivered: 'Download the set below. The balance is due before it is used for an application.' };
+  function renderOrder(o) {
+    $('#st-title').textContent = o.address; $('#st-status').textContent = LABELS[o.status] || o.status; $('#st-id').textContent = o.id; $('#st-note').textContent = NOTES[o.status] || '';
+    $('#st-link').textContent = qs.get('t') ? 'This page is your order key; bookmark it or keep the email.' : '';
+    $('#file-list').innerHTML = o.files.map(function (f) { return '<li>' + esc(f.kind) + ' · ' + esc(f.name) + ' <span class="mute">' + Math.round(f.size / 1024) + ' KB</span></li>'; }).join('');
+    $('#missing').textContent = o.missing.length ? 'Still needed: ' + o.missing.join(', ') + '.' : 'Complete.';
+    var f = $('#intake-form'), it = o.intake || {};
+    ['lot_width_ft', 'lot_depth_ft', 'front', 'street_side', 'unit_height_ft', 'notes'].forEach(function (k) { if (f.elements[k] && it[k] != null) f.elements[k].value = it[k]; });
+    ['house', 'unit'].forEach(function (r) { if (it[r]) ['x', 'y', 'w', 'd'].forEach(function (k) { f.elements[r + '.' + k].value = it[r][k]; }); });
+    var locked = ['running', 'delivered'].indexOf(o.status) >= 0; Array.prototype.forEach.call(f.elements, function (el) { el.disabled = locked; });
+    var canPay = ['draft', 'awaiting_payment'].indexOf(o.status) >= 0; $('#btn-pay').disabled = !canPay;
+    $('#pay-note').textContent = canPay ? (o.payment === 'stripe' ? 'Deposit ' + money(o.amount_cents / 100) + ', by card. The drawing starts when it clears.' : 'Deposit ' + money(o.amount_cents / 100) + '. We invoice by email; the drawing starts when it is paid.') : 'Deposit ' + money(o.amount_cents / 100) + (o.paid_at ? ', paid.' : '.');
+    var html = '';
+    if (o.check && o.check.length) { html += '<h2>Compliance check</h2><table><tr><th>Rule</th><th>Limit</th><th>Proposed</th><th></th></tr>' + o.check.map(function (r) { return '<tr><td>' + esc(r.rule) + '</td><td>' + esc(r.limit) + '</td><td>' + esc(r.proposed) + '</td><td class="' + esc(r.status.split(' ')[0]) + '">' + esc(r.status) + (r.note ? ' <span class="mute">' + esc(r.note) + '</span>' : '') + '</td></tr>'; }).join('') + '</table>'; }
+    if (o.status === 'delivered') html += '<h2>Your drawing set</h2><p><a class="btn" href="' + API + '/orders/' + o.id + '/set?pdf=1&t=' + encodeURIComponent(state.token) + '">Download the PDF set →</a> <a class="btn quiet" href="' + API + '/orders/' + o.id + '/set?t=' + encodeURIComponent(state.token) + '">All files (zip, with DXF)</a></p>';
+    $('#st-result').innerHTML = html;
+    if (['paid', 'running'].indexOf(o.status) >= 0) setTimeout(function () { loadOrder(o.id); }, 8000);
+  }
+  $('#file-form').addEventListener('submit', async function (e) {
+    e.preventDefault(); $('#file-err').textContent = ''; var fd = new FormData(this);
+    try { await api('/orders/' + state.order.id + '/files', { method: 'POST', body: fd }); this.reset(); loadOrder(state.order.id); } catch (err) { $('#file-err').textContent = err.message; }
+  });
+  $('#btn-extract').addEventListener('click', async function () {
+    $('#file-err').textContent = ''; this.disabled = true; this.textContent = 'Reading…';
+    try {
+      var r = await api('/orders/' + state.order.id + '/extract', { method: 'POST' });
+      if (!r.ok) throw new Error(r.error);
+      var f = $('#intake-form'), it = r.intake;
+      ['lot_width_ft', 'lot_depth_ft', 'front', 'street_side', 'unit_height_ft'].forEach(function (k) { if (it[k] != null) f.elements[k].value = it[k]; });
+      ['house', 'unit'].forEach(function (rr) { if (it[rr]) ['x', 'y', 'w', 'd'].forEach(function (k) { f.elements[rr + '.' + k].value = it[rr][k]; }); });
+      $('#file-err').style.color = 'var(--ok)'; $('#file-err').textContent = 'Pre-filled from your documents. Check each number, then save.' + (r.questions.length ? ' Open questions: ' + r.questions.join(' ') : '');
+    } catch (err) { $('#file-err').style.color = ''; $('#file-err').textContent = err.message; }
+    this.disabled = false; this.textContent = 'Read my documents and pre-fill the measurements';
+  });
+  $('#intake-form').addEventListener('submit', async function (e) {
+    e.preventDefault(); $('#intake-err').textContent = ''; var f = this, body = {};
+    ['lot_width_ft', 'lot_depth_ft', 'unit_height_ft'].forEach(function (k) { if (f.elements[k].value !== '') body[k] = Number(f.elements[k].value); });
+    body.front = f.elements.front.value; if (f.elements.street_side.value) body.street_side = f.elements.street_side.value; body.notes = f.elements.notes.value;
+    ['house', 'unit'].forEach(function (r) { var o = {}, any = false; ['x', 'y', 'w', 'd'].forEach(function (k) { var v = f.elements[r + '.' + k].value; if (v !== '') { o[k] = Number(v); any = true; } }); if (any) body[r] = o; });
+    try { state.order = await api('/orders/' + state.order.id + '/intake', { method: 'PUT', body: body }); renderOrder(state.order); $('#intake-err').style.color = 'var(--ok)'; $('#intake-err').textContent = 'Saved.'; } catch (err) { $('#intake-err').style.color = ''; $('#intake-err').textContent = err.message; }
+  });
+  $('#btn-pay').addEventListener('click', async function () {
+    $('#pay-err').textContent = '';
+    try { var r = await api('/orders/' + state.order.id + '/checkout', { method: 'POST' }); if (r.url) location.href = r.url; else { $('#pay-note').textContent = r.message; loadOrder(state.order.id); } } catch (err) { $('#pay-err').textContent = err.message; }
+  });
+
+  if (qs.get('order')) loadOrder(qs.get('order')); else show('s-quote');
+})();
+</script>
+</body>
+</html>

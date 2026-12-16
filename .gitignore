@@ -1,2 +1,5 @@
 web/api/data/
 __pycache__/
+portal/data/
+portal/.env
+.pytest_cache/

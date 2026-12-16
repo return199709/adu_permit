@@ -39,3 +39,31 @@ services:
   # the address that owns the access key (free up to 250 a month). Put the key in
   # web/src/<site>/site.json as form_key. A self-hosted alternative lives in web/api/ (see its
   # README) if you ever want submissions stored on your own server.
+
+  # The portal: quote engine, orders, uploads, payments and the drawing worker (portal/ARCHITECTURE.md).
+  # One Docker service with a persistent disk; the worker runs in-process. Set the secret env vars in the
+  # dashboard after the first deploy (ADMIN_TOKEN, STRIPE_*, ANTHROPIC_API_KEY, RESEND_API_KEY).
+  - type: web
+    name: adu-portal
+    runtime: docker
+    dockerfilePath: ./portal/Dockerfile
+    dockerContext: .
+    plan: starter
+    healthCheckPath: /health
+    disk:
+      name: portal-data
+      mountPath: /data
+      sizeGB: 1
+    envVars:
+      - key: DATA_DIR
+        value: /data
+      - key: WORKER_IN_PROCESS
+        value: "1"
+      - key: ALLOWED_ORIGINS
+        value: https://www.secondunitaustin.com,https://second-unit-austin.pages.dev
+      - key: PUBLIC_URL
+        value: https://api.secondunitaustin.com
+      - key: SITE_URL
+        value: https://api.secondunitaustin.com
+      - key: ADMIN_TOKEN
+        generateValue: true
