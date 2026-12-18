@@ -1,47 +1,362 @@
 {
-  "jurisdiction": {"name": "Austin", "state": "TX", "zone": "SF-3"},
-  "_note": "Draft rules for a two- or three-unit lot under the HOME amendments, written from the city's HOME page and LDC 25-2 site development standards for SF-1 to SF-3. Every rule is unreviewed: run  python permit.py review drawkit/permit/rules/austin_tx.json --approve all --by \"Your Name\"  after checking each against its source. Quotes are left empty on purpose; capture them word for word at review.",
+  "jurisdiction": {
+    "name": "Austin",
+    "state": "TX",
+    "zone": "SF-3"
+  },
+  "status": "reviewed",
+  "_note": "Rules for a lot zoned SF-1 to SF-3 that will hold two or three dwelling units (duplex, two-unit or three-unit residential use). LDC 25-2-773, added by the HOME Phase 1 ordinance No. 20231207-001, supersedes the base district where they conflict; where it is silent, the base district standards of LDC 25-2-492 apply (Code Interpretation CI2026-0002, Table 1). A lot that stays single-family is outside this file (see open questions). Every rule and quote was checked on 2026-12-18 against the source it cites. HOME Improvements Phase 1 (C20-2026-009) is not adopted yet, so nothing here has been amended.",
   "rules": [
-    {"id": "building_cover_two_unit", "kind": "max_lot_coverage", "params": {"fraction": 0.40, "counts": ["living", "garage", "covered_patio", "accessory"]},
-     "text": "Buildings may cover at most 40% of a two- or three-unit lot.", "applies_to": ["adu", "addition"],
-     "source": {"title": "City of Austin, HOME amendments (Phase 1)", "url": "https://www.austintexas.gov/development-services/home-amendments", "section": "Site development standards", "quote": ""}},
-    {"id": "front_setback", "kind": "setback", "params": {"side": "front", "feet": 15},
-     "text": "The front setback on a two- or three-unit lot is 15 feet.", "applies_to": ["adu", "addition"],
-     "source": {"title": "City of Austin, HOME amendments (Phase 1)", "url": "https://www.austintexas.gov/development-services/home-amendments", "section": "Setbacks", "quote": ""}},
-    {"id": "rear_setback", "kind": "setback", "params": {"side": "rear", "feet": 10},
-     "text": "The rear setback is the district's, 10 feet in SF-1 to SF-3; it is 5 feet where the rear line is on an alley (see the note).", "applies_to": ["adu", "addition"],
-     "source": {"title": "Austin Land Development Code 25-2-492, site development regulations", "url": "https://library.municode.com/tx/austin/codes/code_of_ordinances?nodeId=TIT25LADE_CH25-2ZO_SUBCHAPTER_C_USEDERE_ART6DEST", "section": "25-2-492", "quote": ""}},
-    {"id": "interior_side_setback", "kind": "setback", "params": {"side": "interior_side", "feet": 5},
-     "text": "The interior side setback in SF-1 to SF-3 is 5 feet.", "applies_to": ["adu", "addition"],
-     "source": {"title": "Austin Land Development Code 25-2-492, site development regulations", "url": "https://library.municode.com/tx/austin/codes/code_of_ordinances?nodeId=TIT25LADE_CH25-2ZO_SUBCHAPTER_C_USEDERE_ART6DEST", "section": "25-2-492", "quote": ""}},
-    {"id": "street_side_setback", "kind": "setback", "params": {"side": "street_side", "feet": 15},
-     "text": "The street side setback on a corner lot in SF-1 to SF-3 is 15 feet.", "applies_to": ["adu", "addition"],
-     "source": {"title": "Austin Land Development Code 25-2-492, site development regulations", "url": "https://library.municode.com/tx/austin/codes/code_of_ordinances?nodeId=TIT25LADE_CH25-2ZO_SUBCHAPTER_C_USEDERE_ART6DEST", "section": "25-2-492", "quote": ""}},
-    {"id": "district_height", "kind": "max_height", "params": {"feet": 35},
-     "text": "The base district height limit in SF-3 is 35 feet; the 32-foot Subchapter F cap applies to a lot with one house, not to two or three units.", "applies_to": ["adu", "addition"],
-     "source": {"title": "Austin Land Development Code 25-2-492 and Subchapter F", "url": "https://library.municode.com/tx/austin/codes/code_of_ordinances?nodeId=TIT25LADE_CH25-2ZO_SUBCHAPTER_C_USEDERE_ART6DEST", "section": "25-2-492", "quote": ""}},
-    {"id": "alley_rear_setback", "kind": "note", "params": {},
-     "text": "Where the rear property line is on an alley, the rear setback is 5 feet; the drafter sets rear_setback.params.feet to 5 for that lot.", "applies_to": ["adu", "addition"],
-     "source": {"title": "City of Austin, HOME amendments (Phase 1)", "url": "https://www.austintexas.gov/development-services/home-amendments", "section": "Setbacks", "quote": ""}},
-    {"id": "impervious_cover", "kind": "note", "params": {"fraction": 0.45},
-     "text": "Impervious cover (roofs, drives, walks) may not exceed 45% of the lot; the site plan carries an impervious cover table.", "applies_to": ["adu", "addition"],
-     "source": {"title": "City of Austin, HOME amendments (Phase 1)", "url": "https://www.austintexas.gov/development-services/home-amendments", "section": "Site development standards", "quote": ""}},
-    {"id": "no_parking_minimum", "kind": "note", "params": {},
-     "text": "No off-street parking is required; if a space is added, front-yard paving is limited to 40% of the front yard.", "applies_to": ["adu", "addition"],
-     "source": {"title": "City of Austin, parking reform (2023)", "url": "https://www.austintexas.gov/development-services/home-amendments", "section": "Parking", "quote": ""}},
-    {"id": "protected_trees", "kind": "note", "params": {"protected_min_diameter_in": 19},
-     "text": "Trees 19 inches in diameter and over are protected; cut and fill inside the half critical root zone is limited to 4 inches and the zones go on the plot plan.", "applies_to": ["adu", "addition"],
-     "source": {"title": "Austin Environmental Criteria Manual, section 3", "url": "https://www.austintexas.gov/department/tree-ordinance", "section": "Tree protection", "quote": ""}}
+    {
+      "id": "building_cover_two_unit",
+      "kind": "max_lot_coverage",
+      "params": {
+        "fraction": 0.4,
+        "counts": [
+          "living",
+          "garage",
+          "covered_patio",
+          "accessory"
+        ]
+      },
+      "text": "Buildings and roofed areas may cover at most 40% of a two- or three-unit lot. This includes garages, carports and covered patios.",
+      "applies_to": [
+        "adu",
+        "addition"
+      ],
+      "source": {
+        "title": "Austin LDC 25-2-773 (Duplex, Two-Unit, and Three-Unit Residential Uses), Ordinance No. 20231207-001",
+        "url": "https://www.austintexas.gov/council/2023/20231207-spec",
+        "section": "25-2-773(B)(6)",
+        "quote": "maximum building coverage is 40 percent"
+      },
+      "reviewed": true,
+      "reviewed_by": "Claude, at the repository owner's request; checked against the cited City of Austin sources",
+      "reviewed_on": "2026-12-18"
+    },
+    {
+      "id": "front_setback",
+      "kind": "setback",
+      "params": {
+        "side": "front",
+        "feet": 15
+      },
+      "text": "The front setback on a two- or three-unit lot is 15 feet, replacing the base district's 25 feet. A porch must still be 15 feet from the front lot line, and its roof or overhang 13 feet.",
+      "applies_to": [
+        "adu",
+        "addition"
+      ],
+      "source": {
+        "title": "Austin LDC 25-2-773 (Duplex, Two-Unit, and Three-Unit Residential Uses), Ordinance No. 20231207-001",
+        "url": "https://www.austintexas.gov/council/2023/20231207-spec",
+        "section": "25-2-773(B)(2), (C)(1)",
+        "quote": "minimum front yard setback is 15 feet"
+      },
+      "reviewed": true,
+      "reviewed_by": "Claude, at the repository owner's request; checked against the cited City of Austin sources",
+      "reviewed_on": "2026-12-18"
+    },
+    {
+      "id": "rear_setback",
+      "kind": "setback",
+      "params": {
+        "side": "rear",
+        "feet": 10
+      },
+      "text": "The rear setback is the base district's, 10 feet in SF-1 to SF-3. Many lots qualify for 5 feet instead (see rear_setback_reduction); for those the drafter sets feet to 5 here.",
+      "applies_to": [
+        "adu",
+        "addition"
+      ],
+      "source": {
+        "title": "City of Austin Code Interpretation CI2026-0002, Duplex, Two-Unit, and Three-Unit Site Development Standards (May 29, 2026)",
+        "url": "https://austin.widen.net/s/66zpwsnfzt/cil_ci2026-0002_duplex-two-unit-three-unit-site-development-standards",
+        "section": "IV, Rear Setbacks; LDC 25-2-773(B)(3)(a)",
+        "quote": "The standard rear setback for a two-unit, duplex, or three-unit use is based on the underlying base district’s rear setback, which is typically 10 feet."
+      },
+      "reviewed": true,
+      "reviewed_by": "Claude, at the repository owner's request; checked against the cited City of Austin sources",
+      "reviewed_on": "2026-12-18"
+    },
+    {
+      "id": "interior_side_setback",
+      "kind": "setback",
+      "params": {
+        "side": "interior_side",
+        "feet": 5
+      },
+      "text": "The interior side setback in SF-1 to SF-3 is 5 feet. LDC 25-2-773 does not change it, so the base district's 25-2-492 standard controls.",
+      "applies_to": [
+        "adu",
+        "addition"
+      ],
+      "source": {
+        "title": "City of Austin, Ordinance Amendment Review Sheet C20-2023-024 (HOME Phase 2), table of existing LDC 25-2-492 standards",
+        "url": "https://services.austintexas.gov/edims/document.cfm?id=427230",
+        "section": "Existing Standard Lot Requirement for One Unit, Setbacks (min.), Side, columns SF-1 and SF-2 & SF-3",
+        "quote": "Side 5 ft 5 ft"
+      },
+      "reviewed": true,
+      "reviewed_by": "Claude, at the repository owner's request; checked against the cited City of Austin sources",
+      "reviewed_on": "2026-12-18"
+    },
+    {
+      "id": "street_side_setback",
+      "kind": "setback",
+      "params": {
+        "side": "street_side",
+        "feet": 10,
+        "measured_from": "the property line"
+      },
+      "text": "On a corner lot with a Level 2, 3 or 4 street, the street side setback is 10 feet from the property line. On a Level 1 street it is the greater of 5 feet from the line or 10 feet from the curb, or from the pavement edge where there is no curb; 10 feet from the line always complies. This replaces the base district's 15 feet.",
+      "applies_to": [
+        "adu",
+        "addition"
+      ],
+      "source": {
+        "title": "Austin LDC 25-2-773 (Duplex, Two-Unit, and Three-Unit Residential Uses), Ordinance No. 20231207-001",
+        "url": "https://www.austintexas.gov/council/2023/20231207-spec",
+        "section": "25-2-773(B)(4)",
+        "quote": "on a Level 2, Level 3, or Level 4 street is 10 feet from the property line"
+      },
+      "reviewed": true,
+      "reviewed_by": "Claude, at the repository owner's request; checked against the cited City of Austin sources",
+      "reviewed_on": "2026-12-18"
+    },
+    {
+      "id": "district_height",
+      "kind": "max_height",
+      "params": {
+        "feet": 35
+      },
+      "text": "Height follows the base district, 35 feet in SF-1 to SF-3. The 32-foot Subchapter F limit applies to single-family use, not to a two- or three-unit lot.",
+      "applies_to": [
+        "adu",
+        "addition"
+      ],
+      "source": {
+        "title": "City of Austin, HOME Amendments",
+        "url": "https://www.austintexas.gov/development-services/home-amendments",
+        "section": "Height Regulations (35 ft for SF-1 to SF-3 from the 25-2-492 table in review sheet C20-2023-024)",
+        "quote": "Allowed building height is subject only to the base zoning limits established in Section 25-2-492 (Site Development Regulations)."
+      },
+      "reviewed": true,
+      "reviewed_by": "Claude, at the repository owner's request; checked against the cited City of Austin sources",
+      "reviewed_on": "2026-12-18"
+    },
+    {
+      "id": "rear_setback_reduction",
+      "kind": "note",
+      "params": {
+        "feet": 5
+      },
+      "text": "The rear setback drops to 5 feet where the rear lot line abuts an alley, or a lot whose use is permitted in a multifamily or less restrictive district. Per CI2026-0002 that includes a neighbouring single-family, duplex, two-unit, multifamily, commercial or industrial use. It excludes a neighbouring three-unit use and parkland or other special-purpose districts. The drafter sets rear_setback.params.feet to 5 for a lot that qualifies.",
+      "applies_to": [
+        "adu",
+        "addition"
+      ],
+      "source": {
+        "title": "City of Austin Code Interpretation CI2026-0002, Duplex, Two-Unit, and Three-Unit Site Development Standards (May 29, 2026)",
+        "url": "https://austin.widen.net/s/66zpwsnfzt/cil_ci2026-0002_duplex-two-unit-three-unit-site-development-standards",
+        "section": "IV, Rear Setbacks; LDC 25-2-773(B)(3)(b)",
+        "quote": "single-family, two-unit, and duplex are all permitted in Multifamily zoning districts; this allows projects adjacent to these uses to use the reduced rear yard setback"
+      },
+      "reviewed": true,
+      "reviewed_by": "Claude, at the repository owner's request; checked against the cited City of Austin sources",
+      "reviewed_on": "2026-12-18"
+    },
+    {
+      "id": "impervious_cover",
+      "kind": "note",
+      "params": {
+        "fraction": 0.45
+      },
+      "text": "Impervious cover may not exceed 45% of the lot. It counts roofs, driveways, walks and patios, garages and carports included. The site plan carries an impervious cover table.",
+      "applies_to": [
+        "adu",
+        "addition"
+      ],
+      "source": {
+        "title": "Austin LDC 25-2-773 (Duplex, Two-Unit, and Three-Unit Residential Uses), Ordinance No. 20231207-001",
+        "url": "https://www.austintexas.gov/council/2023/20231207-spec",
+        "section": "25-2-773(B)(7)",
+        "quote": "maximum impervious cover is 45 percent"
+      },
+      "reviewed": true,
+      "reviewed_by": "Claude, at the repository owner's request; checked against the cited City of Austin sources",
+      "reviewed_on": "2026-12-18"
+    },
+    {
+      "id": "front_yard_paving",
+      "kind": "note",
+      "params": {
+        "fraction_of_front_yard": 0.4,
+        "max_front_yard_spaces": 4
+      },
+      "text": "Impervious cover in the front yard may not exceed 40% of the front yard, whether or not parking is added. No more than four parking spaces may be in the front street yard; on a corner lot the limit covers the front and side street yards together.",
+      "applies_to": [
+        "adu",
+        "addition"
+      ],
+      "source": {
+        "title": "Austin LDC 25-2-773 (Duplex, Two-Unit, and Three-Unit Residential Uses), Ordinance No. 20231207-001",
+        "url": "https://www.austintexas.gov/council/2023/20231207-spec",
+        "section": "25-2-773(C)(2)",
+        "quote": "Impervious cover in a front yard may not exceed 40 percent."
+      },
+      "reviewed": true,
+      "reviewed_by": "Claude, at the repository owner's request; checked against the cited City of Austin sources",
+      "reviewed_on": "2026-12-18"
+    },
+    {
+      "id": "no_parking_minimum",
+      "kind": "note",
+      "params": {},
+      "text": "No off-street parking is required for any use, under Ordinance No. 20231102-028 (in effect since November 13, 2023). Accessible-space rules still apply where parking is provided.",
+      "applies_to": [
+        "adu",
+        "addition"
+      ],
+      "source": {
+        "title": "City of Austin, Ordinance Amendment Review Sheet C20-2023-039, quoting LDC Chapter 25-6 Appendix A as amended by Ordinance No. 20231102-028",
+        "url": "https://services.austintexas.gov/edims/document.cfm?id=422238",
+        "section": "Background; Appendix A, Part 1",
+        "quote": "No minimum number of parking spaces is required for any use."
+      },
+      "reviewed": true,
+      "reviewed_by": "Claude, at the repository owner's request; checked against the cited City of Austin sources",
+      "reviewed_on": "2026-12-18"
+    },
+    {
+      "id": "garage_placement",
+      "kind": "note",
+      "params": {
+        "front_facing_min_behind_ft": 20
+      },
+      "text": "A garage or carport may not be closer to the front lot line than the first-floor front wall of the house nearest the street. If it faces the front yard and is less than 20 feet behind that wall, it may be no wider than the wall. Side- and rear-facing ones may not sit in front of that wall either (CI2026-0001).",
+      "applies_to": [
+        "adu",
+        "addition"
+      ],
+      "source": {
+        "title": "Austin LDC 25-2-773 (Duplex, Two-Unit, and Three-Unit Residential Uses), Ordinance No. 20231207-001",
+        "url": "https://www.austintexas.gov/council/2023/20231207-spec",
+        "section": "25-2-773(C)(3)",
+        "quote": "A parking structure may not be closer to the front lot line than the front-most exterior wall of the first floor of the building façade."
+      },
+      "reviewed": true,
+      "reviewed_by": "Claude, at the repository owner's request; checked against the cited City of Austin sources",
+      "reviewed_on": "2026-12-18"
+    },
+    {
+      "id": "street_facing_entrance",
+      "kind": "note",
+      "params": {
+        "min_per_site": 1
+      },
+      "text": "A two- or three-unit site needs at least one street-facing entrance: a primary door facing and visible from the street, or a front porch leading straight to it. An existing unit kept with its facade unchanged is exempt. The site is exempt too if no other unit is visible from the street (CI2026-0002).",
+      "applies_to": [
+        "adu",
+        "addition"
+      ],
+      "source": {
+        "title": "Austin LDC 25-2-773 (Duplex, Two-Unit, and Three-Unit Residential Uses), Ordinance No. 20231207-001",
+        "url": "https://www.austintexas.gov/council/2023/20231207-spec",
+        "section": "25-2-773(B)(5)",
+        "quote": "minimum number of street-facing entrances is one"
+      },
+      "reviewed": true,
+      "reviewed_by": "Claude, at the repository owner's request; checked against the cited City of Austin sources",
+      "reviewed_on": "2026-12-18"
+    },
+    {
+      "id": "protected_trees",
+      "kind": "note",
+      "params": {
+        "protected_min_diameter_in": 19,
+        "measured_at_ft": 4.5,
+        "half_crz_max_cut_fill_in": 4
+      },
+      "text": "A tree 19 inches or more in diameter at 4.5 feet, on or next to the lot, is protected and adds a tree review. No impact is allowed in the quarter critical root zone. Cut or fill in the half zone is limited to 4 inches, which a foundation cannot meet. Half of the full zone stays at natural grade. The zones go on the plot plan.",
+      "applies_to": [
+        "adu",
+        "addition"
+      ],
+      "source": {
+        "title": "City of Austin, Trees on Residential Property (criteria in Environmental Criteria Manual 3.5.2)",
+        "url": "https://www.austintexas.gov/development-services/trees-residential-property",
+        "section": "Critical root zone",
+        "quote": "Trees less than 19 inches in diameter are not regulated on residential property."
+      },
+      "reviewed": true,
+      "reviewed_by": "Claude, at the repository owner's request; checked against the cited City of Austin sources",
+      "reviewed_on": "2026-12-18"
+    }
   ],
   "submittal": [
-    {"id": "site_plan_cover_table", "sheet": "site plan", "text": "Building cover and impervious cover tables, existing and proposed, as a share of the lot.", "source": {"url": "https://www.austintexas.gov/development-services/home-amendments", "quote": ""}},
-    {"id": "site_plan_trees", "sheet": "site plan", "text": "Every protected tree with its diameter and half critical root zone.", "source": {"url": "https://www.austintexas.gov/department/tree-ordinance", "quote": ""}},
-    {"id": "site_plan_utilities", "sheet": "site plan", "text": "Water meter, sewer cleanout and the proposed service to the unit, for Austin Water service plan verification.", "source": {"url": "https://www.austintexas.gov/development-services/additional-dwelling-units", "quote": ""}},
-    {"id": "cover_sheet_compliance", "sheet": "title sheet", "text": "Zoning, lot area, unit count and a compliance table against the HOME standards.", "source": {"url": "https://www.austintexas.gov/development-services/home-amendments", "quote": ""}}
+    {
+      "id": "site_plan_cover_table",
+      "sheet": "site plan",
+      "text": "Building coverage and impervious cover, existing and final, in square feet and as a percent of lot area, matching the figures on the permit application.",
+      "source": {
+        "title": "City of Austin, Residential New Construction and Addition Permit Application (rev. 6/17/2025)",
+        "url": "https://austin.widen.net/s/6bxgplqtp7/res_newconstructionandadditionpermitapplication",
+        "section": "Building Coverage Information; Impervious Cover Information; Calculation Aid",
+        "quote": "Existing Coverage % of lot (A ÷ Lot Area) x 100"
+      },
+      "reviewed": true,
+      "reviewed_by": "Claude, at the repository owner's request; checked against the cited City of Austin sources",
+      "reviewed_on": "2026-12-18"
+    },
+    {
+      "id": "site_plan_trees",
+      "sheet": "site plan",
+      "text": "Every tree in the right-of-way, and every tree 19 inches or more on or immediately next to the lot, drawn to scale. Label each with its diameter, species and quarter, half and full critical root zones, and show tree protection fencing.",
+      "source": {
+        "title": "City of Austin, Residential New Construction and Addition Permit Application (rev. 6/17/2025)",
+        "url": "https://austin.widen.net/s/6bxgplqtp7/res_newconstructionandadditionpermitapplication",
+        "section": "Plot Plan; Tree Survey",
+        "quote": "labels the ¼, ½ and full Critical Root Zones and provides the diameter and species of each protected tree"
+      },
+      "reviewed": true,
+      "reviewed_by": "Claude, at the repository owner's request; checked against the cited City of Austin sources",
+      "reviewed_on": "2026-12-18"
+    },
+    {
+      "id": "site_plan_utilities",
+      "sheet": "site plan",
+      "text": "Water meter and wastewater cleanout locations, water and wastewater line size and material, easements, and every overhead and underground electric facility. When a dwelling is added, Austin Water stamps this plot plan in its service plan verification (WWWSPV) before the application.",
+      "source": {
+        "title": "City of Austin, Residential New Construction and Addition Permit Application (rev. 6/17/2025)",
+        "url": "https://austin.widen.net/s/6bxgplqtp7/res_newconstructionandadditionpermitapplication",
+        "section": "Plot Plan; Application Process",
+        "quote": "water meter and wastewater cleanout locations, clearly shown all overhead and underground electrical facilities"
+      },
+      "reviewed": true,
+      "reviewed_by": "Claude, at the repository owner's request; checked against the cited City of Austin sources",
+      "reviewed_on": "2026-12-18"
+    },
+    {
+      "id": "cover_sheet_compliance",
+      "sheet": "title sheet",
+      "text": "Zoning district, legal description and lot area, as on the application. Inside the Subchapter F boundary, add the gross floor area and floor-to-area ratio of each unit, each pair of units and the site, from the application's worksheet. A compliance table against 25-2-773 is our practice, not a City requirement.",
+      "source": {
+        "title": "City of Austin, Residential New Construction and Addition Permit Application (rev. 6/17/2025)",
+        "url": "https://austin.widen.net/s/6bxgplqtp7/res_newconstructionandadditionpermitapplication",
+        "section": "Property Information; Duplexes, Two-Unit Residential, and Three-Unit Residential, Gross Floor Area",
+        "quote": "(A+B+C) Floor-To-Area Ratio (FAR) for entire site"
+      },
+      "reviewed": true,
+      "reviewed_by": "Claude, at the repository owner's request; checked against the cited City of Austin sources",
+      "reviewed_on": "2026-12-18"
+    }
   ],
   "open_questions": [
-    "Whether the lot is inside the Subchapter F boundary (floor-area ratio caps for the site and each unit).",
-    "Whether a neighbourhood plan, overlay or deed restriction changes the unit count or setbacks.",
-    "Which base district height applies if the lot is not SF-3."
+    "Whether the lot is inside the Subchapter F boundary. If it is, 25-2-773(E) caps gross floor area. Two units: the site at the greater of 0.55 FAR or 3,200 sq ft. Three units: the site at 0.65 or 4,350 sq ft, and any two units together at 0.55 or 3,200 sq ft. Any new unit: 0.4 or 2,300 sq ft. A unit kept under the preservation bonus is excluded. Not machine-checked.",
+    "Whether the rear lot line qualifies for the 5-foot rear setback (rear_setback_reduction): is it an alley, and what use is on the lot behind?",
+    "Whether a neighbourhood plan, NCCD, conditional overlay or other combining district changes the unit count or standards; it controls where it conflicts with 25-2-773. Also whether a deed restriction does: the City does not check those.",
+    "Whether the lot will hold two or three units after the work. An addition on a lot that stays single-family is reviewed under 25-2-492 and Subchapter F (25-foot front and 15-foot street side setbacks, 32-foot height) and needs its own rule file.",
+    "If the lot is zoned other than SF-1, SF-2 or SF-3 these rules do not hold; three units are allowed only in those three districts.",
+    "HOME Improvements Phase 1 (C20-2026-009, started by Resolution 20260507-026) will amend the 25-2-773 standards; the City lists it for fall/winter 2027. Recheck this file when it is adopted."
   ]
 }
