@@ -73,8 +73,11 @@ Sources: [HOME Amendments](https://www.austintexas.gov/development-services/home
 ## Coverage, setbacks and height
 
 - **Building cover** at most 40% of the lot; **impervious cover** at most 45%. Garages and carports count toward both.
+- **Front yard**: impervious cover at most 40% of the yard, whether or not you add parking.
 - **Floor area** inside Subchapter F is capped as a ratio for the site and for each unit. Enclosed space over 6 ft clear counts.
-- **Front setback** 15 ft. **Rear** the district's, 5 ft at an alley. **Sides** the district's.
+- **Front setback** 15 ft. **Interior sides** the district's, 5 ft.
+- **Rear setback** the district's, 10 ft. It drops to 5 ft when your rear lot line backs onto an alley, or onto a lot with a house, a duplex, two homes, apartments, or a commercial or industrial use. It stays 10 ft if the lot behind holds three homes, or is a park or another special-purpose district.
+- **Street side** on a corner lot: 10 ft from the property line. On a Level 1 street it is the greater of 5 ft from the line or 10 ft from the curb (or the pavement edge if there is no curb), so 10 ft from the line always works.
 - **Height** follows the base district. The 32-ft Subchapter F cap is for a lot with one house.
 - No zoning distance between units; the building code's fire separation applies.
 - At least one street-facing entrance. One water, electric and gas meter per unit, clear of the driveway and sidewalk. No roof over a public easement.
@@ -82,20 +85,22 @@ Sources: [HOME Amendments](https://www.austintexas.gov/development-services/home
 
 A home lot with a house and a new rear unit, in plan. Heavy line: property line. Dashed line: setbacks.
 
-**A.** Rear setback: the district's, or 5 ft at an alley.  
+**A.** Rear setback: 5 ft here, at the alley. Without an alley it is 5 or 10 ft, depending on the lot behind.  
 **B.** No zoning distance between units; fire separation applies.  
 **C.** Street-facing entrance and the 15 ft front setback.  
 **D.** One water and one electric meter per unit.  
 **E.** Overhead power line; Austin Energy checks clearance.
 
-Sources: [HOME Amendments](https://www.austintexas.gov/development-services/home-amendments); [Code Interpretations CI2026-0002 and CI2026-0003](https://www.austintexas.gov/development-services/code-interpretations); [Residential New Construction and Addition application](https://www.austintexas.gov/page/interactive-guide-residential-new-construction-and-addition-permit-application); [Austin Energy, Building Service Planning Application](https://austinenergy.com/contractors/Construction-Renovation/Building-Service-Planning-Application) (City of Austin).
+Sources: [HOME Amendments](https://www.austintexas.gov/development-services/home-amendments); [LDC 25-2-773, Ordinance No. 20231207-001](https://www.austintexas.gov/council/2023/20231207-spec); [Code Interpretation CI2026-0002, Duplex, Two-Unit, and Three-Unit Site Development Standards (PDF)](https://austin.widen.net/s/66zpwsnfzt/cil_ci2026-0002_duplex-two-unit-three-unit-site-development-standards); [Code Interpretation CI2026-0003 (PDF)](https://austin.widen.net/s/hvchzfq2kg/cil_ci2026-0003_dwelling-units); [Residential New Construction and Addition application](https://www.austintexas.gov/page/interactive-guide-residential-new-construction-and-addition-permit-application); [Austin Energy, Building Service Planning Application](https://austinenergy.com/contractors/Construction-Renovation/Building-Service-Planning-Application) (City of Austin).
 
 ## Parking
 
 - None required.
-- If added: front-yard paving at most 40% of the front yard, at most four spaces there, and no garage or carport between the street and the front wall of the house.
+- At most four spaces in the front yard. On a corner lot, four across the front and street side yards together.
+- No garage or carport between the street and the front wall of the house.
+- Front-yard impervious cover stays at or under 40% of the yard, with or without parking.
 
-Sources: [HOME Amendments](https://www.austintexas.gov/development-services/home-amendments); [Code Interpretation CI2026-0001](https://www.austintexas.gov/development-services/code-interpretations) (City of Austin).
+Sources: [HOME Amendments](https://www.austintexas.gov/development-services/home-amendments); [LDC 25-2-773(C), Ordinance No. 20231207-001](https://www.austintexas.gov/council/2023/20231207-spec); [Code Interpretation CI2026-0001](https://www.austintexas.gov/development-services/code-interpretations) (City of Austin).
 
 ## Water, wastewater and electricity
 
@@ -149,7 +154,9 @@ Sources: [Property Profile](https://maps.austintexas.gov/PropertyProfile/) (City
 - [Additional Dwelling Units](https://www.austintexas.gov/page/adu) — Definitions, eligibility, the address step, the application steps, appointments.
 - [HOME Amendments](https://www.austintexas.gov/development-services/home-amendments) — Phase 1 and 2, coverage and height, small lots, tiny homes, pending amendments.
 - [Code Interpretation CI2026-0003 (PDF)](https://austin.widen.net/s/hvchzfq2kg/cil_ci2026-0003_dwelling-units) — What makes a dwelling unit, fire separation, one meter per unit.
-- [Code Interpretations](https://www.austintexas.gov/development-services/code-interpretations) — CI2026-0002 site standards; CI2026-0001 garage placement.
+- [Ordinance No. 20231207-001 (LDC 25-2-773)](https://www.austintexas.gov/council/2023/20231207-spec) — Two- and three-unit standards: setbacks, cover, front yard, garages.
+- [Code Interpretation CI2026-0002 (PDF)](https://austin.widen.net/s/66zpwsnfzt/cil_ci2026-0002_duplex-two-unit-three-unit-site-development-standards) — Site standards, including when the rear setback drops to 5 ft.
+- [Code Interpretations](https://www.austintexas.gov/development-services/code-interpretations) — All of them; CI2026-0001 covers garage placement.
 - [Residential Plan Review](https://www.austintexas.gov/development-services/residential-plan-review) — Web forms, added reviews, visitability.
 - [New Construction and Addition application guide](https://www.austintexas.gov/page/interactive-guide-residential-new-construction-and-addition-permit-application) — Floor-area worksheet, sidewalks, easements, meters.
 - [Address Management Services](https://www.austintexas.gov/technology/address-management-services) — An address for a new unit.

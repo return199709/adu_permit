@@ -89,6 +89,18 @@
    }
   },
   {
+   "id": "atx_front_yard_paving",
+   "topic": "coverage",
+   "rule": "On a two- or three-unit lot, impervious cover in the front yard may be at most 40 percent of the front yard, whether or not parking is added.",
+   "params": {
+    "front_yard_impervious_max": 0.4
+   },
+   "source": {
+    "title": "LDC 25-2-773(C)(2), Ordinance No. 20231207-001",
+    "url": "https://www.austintexas.gov/council/2023/20231207-spec"
+   }
+  },
+  {
    "id": "atx_far_subchapter_f",
    "topic": "floor_area",
    "rule": "Inside the Subchapter F boundary, floor area is capped as a ratio to lot area for the site, for each unit, and on a three-unit lot for any two units together. Enclosed space over 6 feet of clear height counts; open carports and porches do not.",
@@ -115,26 +127,54 @@
   {
    "id": "atx_setback_rear",
    "topic": "setback",
-   "rule": "The rear setback is the base zoning district's, reduced to 5 feet where the rear lot line abuts an alley or a lot zoned for multifamily use.",
+   "rule": "The rear setback is the base zoning district's, 10 feet in SF-1, SF-2 and SF-3. It drops to 5 feet where the rear lot line abuts an alley, or a lot whose use is permitted in a multifamily or less restrictive district. Code Interpretation CI2026-0002 reads that to include a neighbouring house, duplex, two-unit, multifamily, commercial or industrial use. A neighbouring three-unit use, a park or another special-purpose district does not count.",
    "params": {
     "rear_district_ft_sf": 10,
-    "rear_at_alley_ft": 5
+    "rear_reduced_ft": 5,
+    "reduced_when_rear_abuts": [
+     "alley",
+     "single_family",
+     "duplex",
+     "two_unit",
+     "multifamily",
+     "commercial",
+     "industrial"
+    ],
+    "not_reduced_when_rear_abuts": [
+     "three_unit",
+     "park",
+     "special_purpose_district"
+    ]
    },
    "source": {
-    "title": "Code Interpretation CI2026-0002",
-    "url": "https://www.austintexas.gov/development-services/code-interpretations"
+    "title": "LDC 25-2-773(B)(3); Code Interpretation CI2026-0002, Duplex, Two-Unit, and Three-Unit Site Development Standards (May 29, 2026)",
+    "url": "https://austin.widen.net/s/66zpwsnfzt/cil_ci2026-0002_duplex-two-unit-three-unit-site-development-standards"
    }
   },
   {
    "id": "atx_setback_side",
    "topic": "setback",
-   "rule": "Side setbacks follow the base zoning district (5 feet in SF-1, SF-2 and SF-3). Zoning sets no minimum distance between units; the building code's fire-separation rules apply.",
+   "rule": "Interior side setbacks follow the base zoning district (5 feet in SF-1, SF-2 and SF-3). Zoning sets no minimum distance between units; the building code's fire-separation rules apply.",
    "params": {
     "side_district_ft_sf": 5
    },
    "source": {
     "title": "Code Interpretation CI2026-0002; CI2026-0003",
     "url": "https://www.austintexas.gov/development-services/code-interpretations"
+   }
+  },
+  {
+   "id": "atx_setback_street_side",
+   "topic": "setback",
+   "rule": "On a corner lot, the street side setback is 10 feet from the property line on a Level 2, 3 or 4 street. On a Level 1 street it is the greater of 5 feet from the property line or 10 feet from the curb (or from the pavement edge where there is no curb), so 10 feet from the property line always complies. This replaces the base district's 15 feet.",
+   "params": {
+    "street_side_ft": 10,
+    "level_1_min_from_property_line_ft": 5,
+    "level_1_min_from_curb_ft": 10
+   },
+   "source": {
+    "title": "LDC 25-2-773(B)(4), Ordinance No. 20231207-001",
+    "url": "https://www.austintexas.gov/council/2023/20231207-spec"
    }
   },
   {
@@ -174,14 +214,13 @@
   {
    "id": "atx_parking",
    "topic": "parking",
-   "rule": "No off-street parking is required. If provided on a two- or three-unit lot, front-yard impervious cover is capped at 40 percent, at most four spaces may be in the front yard, and a garage or carport may not sit between the street and the front wall of the house.",
+   "rule": "No off-street parking is required. On a two- or three-unit lot, at most four parking spaces may be in the front street yard (on a corner lot, the front and side street yards together), and a garage or carport may not sit between the street and the front wall of the house.",
    "params": {
     "required_spaces": 0,
-    "front_yard_paving_max": 0.4,
     "front_yard_spaces_max": 4
    },
    "source": {
-    "title": "Ordinance No. 20231102-028; Code Interpretation CI2026-0001",
+    "title": "Ordinance No. 20231102-028; LDC 25-2-773(C); Code Interpretation CI2026-0001",
     "url": "https://www.austintexas.gov/development-services/code-interpretations"
    }
   },

@@ -18,6 +18,8 @@ class QuoteRequest(BaseModel):
     stories: Literal[1, 2] = 1
     corner_lot: bool = False
     alley: bool = False
+    rear_neighbour: Literal['unknown', 'alley', 'one_or_two_units', 'multifamily_or_commercial', 'three_units', 'park_or_special'] = Field(
+        default='unknown', description='Austin: what is behind the rear lot line; sets a 5 or 10 ft rear setback (see lotcheck.REAR_5)')
     protected_tree: bool = False
     near_transit: bool = False
     has_survey: bool = False

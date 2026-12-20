@@ -21,7 +21,7 @@ script: check.js
           <div class="setback"></div>
           <div class="street"></div>
           <div class="drive"></div>
-          <span class="dim rear">5 ft at the alley</span><span class="dim side">5 ft side</span><span class="dim front">15 ft front</span>
+          <span class="dim rear">5 or 10 ft rear</span><span class="dim side">5 ft side</span><span class="dim front">15 ft front</span>
           <div class="block house"><div class="sh"></div><div class="cast"></div><div class="roof"></div><div class="f"><div class="win"></div><div class="door"></div></div><div class="r"></div></div>
           <div class="block garage"><div class="sh"></div><div class="cast"></div><div class="f"><div class="door" style="right:auto;left:14px;width:40px;height:30px;background:rgba(23,25,28,.22)"></div></div><div class="r"></div></div>
           <div class="block adu"><div class="sh"></div><div class="cast"></div><div class="f"><div class="win" style="box-shadow:26px 0 0 rgba(255,255,255,.75), inset 0 0 0 1px rgba(23,25,28,.18)"></div><div class="door"></div></div><div class="r"></div><span class="tag">New unit</span></div>
@@ -76,7 +76,8 @@ script: check.js
           <div class="field"><label for="paving">Existing drives, walks and patios, square feet</label><input id="paving" name="paving" type="number" inputmode="numeric" min="0" placeholder="600"></div>
           <div class="field"><label for="unit">Footprint of the unit you have in mind</label><input id="unit" name="unit" type="number" inputmode="numeric" min="100" placeholder="600"></div>
         </div>
-        <div class="field"><label><input type="checkbox" name="alley" value="1"> The rear lot line is on an alley</label></div>
+        <div class="field"><label for="rear">Behind the rear lot line</label><select id="rear" name="rear"><option value="unknown">Not sure</option><option value="alley">An alley</option><option value="one_or_two_units">A house, a duplex or two homes</option><option value="multifamily_or_commercial">Apartments, shops, offices or industry</option><option value="three_units">Three homes on one lot</option><option value="park_or_special">A park or other special-purpose district</option></select><span class="hint">Sets the rear setback: 5 ft or 10 ft.</span></div>
+        <div class="field"><label><input type="checkbox" name="corner" value="1"> It is a corner lot</label></div>
         <div class="field"><label><input type="checkbox" name="tree" value="1"> There is a tree 19 inches or more across on the lot or just over the line</label></div>
         <button class="btn" type="submit">Run the check</button>
       </form>

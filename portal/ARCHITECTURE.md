@@ -7,7 +7,7 @@ The portal turns the `drawkit` permit engine into a service: a homeowner gets a 
 | | Engine 1: Quote | Engine 2: Draw |
 |---|---|---|
 | Trigger | Customer submits lot + project numbers (and optionally uploads documents) | An order becomes `paid` |
-| Input | `QuoteRequest`: jurisdiction, zone, lot area, existing footprint, unit size, attached/detached, stories, corner lot, alley, protected tree | The order's `intake` (lot geometry, existing house, new unit) |
+| Input | `QuoteRequest`: jurisdiction, zone, lot area, existing footprint, unit size, attached/detached, stories, corner lot, alley, what is behind the rear lot line (Austin), protected tree | The order's `intake` (lot geometry, existing house, new unit) |
 | Logic | `lotcheck.py` (the same rules as the site's lot check, in Python) + `pricing.json` (a deterministic price table) | `drawkit.permit.check` → `drawkit.permit.generate.draw` → `run.py` |
 | Output | Allowance findings, flags, scope (sheets and third-party items), price with line items, deposit | A merged PDF set + DXF per sheet, zipped and stored; status `drawn` or `needs_review` |
 | Human in the loop | None | Rule files are approved once per city (`permit.py review`). The output set is reviewed by you before delivery; nothing is sent to a plan reviewer automatically |

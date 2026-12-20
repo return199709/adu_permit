@@ -42,3 +42,25 @@ def test_quote_validation(client):
 def test_quote_is_deterministic(client):
     a = client.post('/quote', json=AUSTIN_QUOTE).json(); b = client.post('/quote', json=AUSTIN_QUOTE).json()
     assert a['fingerprint'] == b['fingerprint'] and a['price'] == b['price'] and a['id'] != b['id']
+
+
+def test_austin_setbacks_and_front_yard(client):
+    """The rear, street side and front-yard rules in drawkit/permit/rules/austin_tx.json (25-2-773(B)(3), (B)(4), (C)(2))."""
+    base = {**AUSTIN_QUOTE, 'alley': False}
+    def allow(**extra): return client.post('/quote', json={**base, **extra}).json()['allowance']
+    def finding(a, key): return next(f for f in a['findings'] if f['key'] == key)
+
+    a = allow()   # nothing said about the lot behind: the district's 10 ft, and the finding says when 5 ft applies
+    assert a['numbers']['rear_ft'] == 10 and '5 ft' in finding(a, 'setbacks')['detail']
+    assert a['numbers']['street_side_ft'] is None and 'street side' not in finding(a, 'setbacks')['value']
+    for behind, rear in [('one_or_two_units', 5), ('multifamily_or_commercial', 5), ('alley', 5), ('three_units', 10), ('park_or_special', 10)]:
+        assert allow(rear_neighbour=behind)['numbers']['rear_ft'] == rear, behind
+    assert allow(alley=True, rear_neighbour='three_units')['numbers']['rear_ft'] == 5    # an alley at the rear qualifies on its own
+    assert client.post('/quote', json={**base, 'rear_neighbour': 'somewhere'}).status_code == 422
+
+    c = allow(corner_lot=True)
+    assert c['numbers']['street_side_ft'] == 10 and '10 ft street side' in finding(c, 'setbacks')['value']
+    assert 'Level 1' in finding(c, 'setbacks')['detail']
+
+    assert 'whether or not you add parking' in finding(a, 'impervious_cover')['detail']    # front yard 40%, parking or not
+    assert 'four spaces' in finding(a, 'parking')['detail'] and 'if a space is added' not in finding(a, 'parking')['detail']
