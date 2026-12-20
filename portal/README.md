@@ -24,7 +24,7 @@ cd portal && python -m pytest tests -q
 
 ## Before the first real order
 
-1. **Approve the city's rules.** `drawkit/permit/rules/austin_tx.json` is a draft written from the HOME page and LDC 25-2; check each rule against its source, paste the quote, then
+1. **Approve the city's rules.** `drawkit/permit/rules/austin_tx.json` was checked against LDC 25-2-773, the City's code interpretations CI2026-0001/0002 and the residential permit application, and approved on 2026-12-18. After any edit, check the changed rule against its source, paste the quote, then
    `python permit.py review drawkit/permit/rules/austin_tx.json --approve all --by "Your Name"`. The worker refuses draft rules unless `ALLOW_DRAFT_RULES=1`.
 2. **Set the prices** in `portal/pricing.json`. Every number there is a placeholder.
 3. **Env vars** from `.env.example`: `ADMIN_TOKEN`, `ALLOWED_ORIGINS`, `PUBLIC_URL`. Optional: Stripe (card deposits), Anthropic (reads uploaded surveys into the measurement fields), Resend (email), R2 (uploads off the instance).
